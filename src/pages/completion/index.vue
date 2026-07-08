@@ -37,7 +37,9 @@
         <div class="section-head">
           <div class="section-title-wrap">
             <div class="section-dot" />
-            <span class="section-title">上传施工前照片</span>
+            <span class="section-title">
+              {{ actionType == 'before' ? '上传施工前照片' : '施工前照片预览' }}
+            </span>
             <span class="section-required">选填</span>
           </div>
           <span class="section-desc">车辆前1张、车辆侧面2张、车辆后1张</span>
@@ -49,10 +51,18 @@
             v-for="photo in beforeCarPhotos"
             :key="`${photo.type}-${photo.key}-${photo.index}`"
             class="photo-item"
-            @tap="onClickImage(photo.key, photo.index, photo.type as ActionType)"
           >
             <div v-if="photo.url" class="photo-placeholder">
-              <image class="preview-img" mode="aspectFill" :src="photo.url" />
+              <span v-if="photo.url == '未上传'" class="placeholder-label">
+                {{ photo.url }}
+              </span>
+              <image
+                v-else
+                class="preview-img"
+                mode="aspectFill"
+                :src="photo.url"
+                @tap="onClickImage(photo.key, photo.index, photo.type as ActionType)"
+              />
             </div>
 
             <div v-else class="photo-placeholder">
@@ -209,13 +219,13 @@ const orderInfo = ref<IOrderItem>({} as IOrderItem),
   sidePhotos = ref<string[]>([]),
   actionType = ref<ActionType>('before')
 
-const beforeCarPhotos = computed(() =>
-  rawCarPhotos.map((photo) => ({
+const beforeCarPhotos = computed(() => {
+  return rawCarPhotos.map((photo) => ({
     ...photo,
     url: getBeforeUrl(photo.key, photo.index),
     type: 'before',
-  })),
-)
+  }))
+})
 
 const afterCarPhotos = computed(() =>
   rawCarPhotos.map((photo) => ({
@@ -268,6 +278,7 @@ function getFullUrl(url: string) {
 
 function getBeforeUrl(key: CarPhotoKey, index: number) {
   if (!orderInfo.value.id) return undefined
+
   if (actionType.value == 'before') {
     const url = key == 'side_photos' ? sidePhotos.value[index] : orderReqData.value[key]
     return url ? (test.url(url) ? url : getFullUrl(url)) : url
@@ -276,12 +287,13 @@ function getBeforeUrl(key: CarPhotoKey, index: number) {
       key == 'side_photos'
         ? orderInfo.value.start_side_photos[index]
         : (orderInfo.value[`start_${key}`] as string)
-    return test.url(url) ? url : getFullUrl(url)
+    return test.url(url) ? url : '未上传'
   }
 }
 
 function getAfterUrl(key: CarPhotoKey, index: number) {
   if (!orderInfo.value.id) return undefined
+
   const url = key == 'side_photos' ? sidePhotos.value[index] : orderReqData.value[key]
   return url ? (test.url(url) ? url : getFullUrl(url)) : url
 }

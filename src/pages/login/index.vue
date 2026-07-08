@@ -39,12 +39,12 @@
               placeholder="请输入密码"
               placeholder-class="input-placeholder"
               :cursor-spacing="20"
-              :password="showPassword"
+              :password="!showPassword"
               :maxlength="20"
             />
 
             <view class="form-item__suffix" @click="showPassword = !showPassword">
-              <nut-icon custom-color="#333" :name="showPassword ? 'marshalling' : 'eye'" />
+              <nut-icon custom-color="#333" :name="showPassword ? 'eye' : 'marshalling'" />
             </view>
           </view>
 
@@ -64,16 +64,18 @@
 
       <!-- 底部版权 -->
       <view class="footer">
-        <text class="privacy-text">
-          登录即代表同意
-          <text class="privacy-link" @click="navTo(`/pages/login/richtext?type=1`)">
-            《用户协议》
+        <nut-checkbox v-model="isAgree" icon-size="14">
+          <text class="privacy-text">
+            登录即代表同意
+            <text class="privacy-link" @click.stop="navTo(`/pages/login/richtext?type=1`, false)">
+              《用户协议》
+            </text>
+            和
+            <text class="privacy-link" @click.stop="navTo(`/pages/login/richtext?type=2`, false)">
+              《隐私政策》
+            </text>
           </text>
-          和
-          <text class="privacy-link" @click="navTo(`/pages/login/richtext?type=2`)">
-            《隐私政策》
-          </text>
-        </text>
+        </nut-checkbox>
       </view>
     </view>
   </app-container>
@@ -83,20 +85,24 @@
 import { debounce } from 'es-toolkit'
 import { loginRes } from '@/api'
 import { useAppStore } from '@/stores/app'
-import { navTo } from '@/utils/uni'
+import { navTo, toast } from '@/utils/uni'
 
 const appStore = useAppStore()
 
 const loginParams = ref<ILoginReqData>({
-  account: '15895347201',
-  password: '123456',
+  account: '',
+  password: '',
   platform_type: '2',
 })
 const showPassword = ref(false)
-const loading = ref(false)
+const loading = ref(false),
+  isAgree = ref(false)
 
 const login = debounce(async () => {
   try {
+    if (!isAgree.value) {
+      return toast('请先阅读并同意用户协议与隐私政策！')
+    }
     loading.value = true
     const data = await loginRes(loginParams.value)
     appStore.setAppToken(data.token)
@@ -235,6 +241,17 @@ const login = debounce(async () => {
     display: flex;
     justify-content: center;
     padding: 40rpx 80rpx;
+
+    :deep() {
+      .nut-checkbox {
+        margin-right: 0 !important;
+        align-items: center !important;
+
+        .nut-checkbox__label {
+          margin-left: 20rpx !important;
+        }
+      }
+    }
 
     .privacy-text {
       font-size: 24rpx;
