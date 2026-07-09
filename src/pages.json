@@ -4,7 +4,27 @@
       "path": "pages/home/index",
       "style": {
         "navigationBarTitleText": "首页",
+        "navigationStyle": "custom",
         "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/goods/reserve",
+      "style": {
+        "navigationBarTitleText": "预约信息"
+      }
+    },
+    {
+      "path": "pages/goods/details",
+      "style": {
+        "navigationBarTitleText": "商品详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/me/index",
+      "style": {
+        "navigationBarTitleText": "我的"
       }
     },
     {
@@ -62,7 +82,27 @@
   "globalStyle": {
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "轩科施工管理端",
-    "navigationBarBackgroundColor": "#f5f6fa",
-    "backgroundColor": "#f5f6fa"
+    "navigationBarBackgroundColor": "#EDF1F9",
+    "backgroundColor": "#EDF1F9"
+  },
+  "tabBar": {
+    "color": "#2D343C",
+    "selectedColor": "#2064FA",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "iconPath": "static/images/tabbar/home.png",
+        "selectedIconPath": "static/images/tabbar/home-selected.png",
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "iconPath": "static/images/tabbar/me.png",
+        "selectedIconPath": "static/images/tabbar/me-selected.png",
+        "pagePath": "pages/me/index",
+        "text": "我的"
+      }
+    ]
   }
 }

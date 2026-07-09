@@ -15,6 +15,33 @@ interface IUserInfo {
   group_id: string
 }
 
+interface IBannerInfo {
+  id: number
+  title: string
+  image: string
+  weigh: number
+}
+
+interface IGoodsTypeInfo {
+  id: number
+  name: string
+  weigh: number
+}
+
+interface IGoodsInfo {
+  id: number
+  title: string
+  image: string
+  old_price: string
+  price: string
+  guide: string
+  content: string
+  group_code: string
+  course_ids: string
+  status_text: string
+  goods_type_text: string
+}
+
 interface IPageParams {
   page: number
   limit: number

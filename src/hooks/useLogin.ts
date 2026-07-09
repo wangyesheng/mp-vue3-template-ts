@@ -1,5 +1,6 @@
 import { checkLoginRes, decryUserPhoneRes } from '@/api'
 import { useAppStore } from '@/stores/app'
+import { debounce } from 'es-toolkit'
 
 export function useLogin(cb?: () => void) {
   const appStore = useAppStore()
@@ -22,7 +23,7 @@ export function useLogin(cb?: () => void) {
     cb?.()
   }
 
-  async function getPhoneNumber(result: { detail: GetPhoneNumberDetail }) {
+  const getPhoneNumber = debounce(async (result: { detail: GetPhoneNumberDetail }) => {
     const {
       detail: { encryptedData: encrypted_data, iv },
     } = result
@@ -32,7 +33,7 @@ export function useLogin(cb?: () => void) {
       code: bindMobileUserProfile.code,
     })
     await checkLogin(JSON.parse(data), openid)
-  }
+  }, 500)
 
   async function login() {
     uni.showLoading({

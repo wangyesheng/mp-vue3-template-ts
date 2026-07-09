@@ -48,6 +48,48 @@ export function previewImage(index: number, urls: string[]) {
   })
 }
 
+export function saveImageToAlbum(url: string) {
+  uni.showLoading({ title: '保存中...' })
+  uni.downloadFile({
+    url,
+    success(res) {
+      if (res.statusCode === 200) {
+        uni.saveImageToPhotosAlbum({
+          filePath: res.tempFilePath,
+          success() {
+            uni.hideLoading()
+            toast('保存成功')
+          },
+          fail() {
+            uni.hideLoading()
+            toast('保存失败')
+          },
+        })
+      } else {
+        uni.hideLoading()
+        toast('下载失败')
+      }
+    },
+    fail() {
+      uni.hideLoading()
+      toast('下载失败')
+    },
+  })
+}
+
+export function longPressImage(url: string) {
+  uni.showActionSheet({
+    itemList: ['预览图片', '保存图片'],
+    success(res) {
+      if (res.tapIndex === 0) {
+        previewImage(0, [url])
+      } else {
+        saveImageToAlbum(url)
+      }
+    },
+  })
+}
+
 export function callPhone(phoneNumber: string) {
   if (phoneNumber) {
     uni.makePhoneCall({
@@ -58,6 +100,14 @@ export function callPhone(phoneNumber: string) {
 
 export function setNavigationBarTitle(title: string) {
   uni.setNavigationBarTitle({ title })
+}
+
+export function getMenuButtonInfo() {
+  try {
+    return uni.getMenuButtonBoundingClientRect()
+  } catch {
+    return { height: 0, top: 20 }
+  }
 }
 
 export function pathToBase64(filePath: string) {

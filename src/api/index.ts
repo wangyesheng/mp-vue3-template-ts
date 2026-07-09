@@ -1,5 +1,21 @@
 import request from '@/utils/request'
 
+export function decryUserPhoneRes(data: any): Promise<any> {
+  return request({
+    url: '/api/user/decry_phone',
+    method: 'post',
+    data,
+  })
+}
+
+export function checkLoginRes(data: any): Promise<any> {
+  return request({
+    url: '/api/user/login',
+    method: 'post',
+    data,
+  })
+}
+
 export function loginRes(data: ILoginReqData): Promise<IUserInfo> {
   return request({
     url: '/api/user/account_login',
@@ -15,6 +31,35 @@ export function getUserInfoRes(): Promise<IUserInfo> {
   })
 }
 
+export function getBannersRes(): Promise<IBannerInfo[]> {
+  return request({
+    url: '/api/banner/list',
+    method: 'get',
+  })
+}
+export function getGoodsTypesRes(): Promise<IGoodsTypeInfo[]> {
+  return request({
+    url: '/api/goods_type/list',
+    method: 'get',
+  })
+}
+
+export function getGoodsRes(data: IPageParams): Promise<IGoodsInfo[]> {
+  return request({
+    url: '/api/goods/list',
+    method: 'get',
+    data,
+  })
+}
+export function getGoodsDetailsRes(goods_id: string | number): Promise<IGoodsInfo> {
+  return request({
+    url: 'api/goods/detail',
+    method: 'get',
+    data: {
+      goods_id,
+    },
+  })
+}
 export function getOrdersRes(data: IPageParams): Promise<IPageData<IOrderItem>> {
   return request({
     url: '/api/order/list',

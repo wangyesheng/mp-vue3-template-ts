@@ -48,7 +48,7 @@
 >
 // Record<string, never> = Record<string, never> = {}
 // Record<string, never> 可以理解为“空对象参数类型”，你几乎不能往里放任何键值（因为值类型是 never）
-import { useAppStore } from '@/stores/app'
+
 import type { CheckboxGroupInst } from 'nutui-uniapp'
 
 type RenderType = 'text' | 'radio' | 'checkbox'
@@ -92,8 +92,6 @@ function getPageItemStyle() {
   }
 }
 
-const { appToken } = storeToRefs(useAppStore())
-
 const instance = getCurrentInstance()
 
 const pageInfo = ref({
@@ -114,7 +112,7 @@ const pageInfo = ref({
 watch(
   () => props.active,
   async (newValue) => {
-    if (newValue && data.value.length === 0 && appToken.value) {
+    if (newValue && data.value.length === 0) {
       await getData(1)
     }
   },
@@ -139,7 +137,6 @@ function onToggleSelectAll(checked: boolean) {
 }
 
 async function getData(page?: number) {
-  if (!appToken.value) return
   try {
     pageInfo.value.loading = true
     if (page == 1) {

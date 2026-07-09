@@ -16,11 +16,11 @@ defineProps({
 })
 
 const themeVars = reactive({
-  primaryColor: '#22c55e',
-  primaryColorEnd: '#22c55e',
+  primaryColor: '#2064FA',
+  primaryColorEnd: '#2064FA',
   warningColor: '#f97316',
   warningColorEnd: '#f97316',
-  tagPrimaryBackgroundColor: '#22c55e',
+  tagPrimaryBackgroundColor: '#2064FA',
 })
 </script>
 
