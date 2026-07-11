@@ -74,6 +74,10 @@ const props = withDefaults(defineProps<PageListProps>(), {
   primaryKey: 'id',
 })
 
+const emit = defineEmits<{
+  finally: []
+}>()
+
 function getItemKey(item: T) {
   return props.itemKey ? props.itemKey(item) : item[props.primaryKey]
 }
@@ -140,6 +144,7 @@ async function getData(page?: number) {
   try {
     pageInfo.value.loading = true
     if (page == 1) {
+      data.value = []
       pageInfo.value.page = 1
       pageInfo.value.end = false
     }
@@ -173,6 +178,7 @@ async function getData(page?: number) {
     pageInfo.value.loading = false
   } finally {
     pageInfo.value.loading = false
+    emit('finally')
   }
 }
 

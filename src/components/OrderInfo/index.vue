@@ -1,68 +1,119 @@
 <template>
-  <div class="order-summary-card">
-    <!-- 卡片顶部 -->
-    <div class="card-top">
-      <div class="service-name-price">
-        <span>
-          {{ data?.service_name }}
-        </span>
-        <span class="total-price">¥ {{ data?.total_amount }}</span>
+  <div class="orde-info" @click="emit('click')">
+    <div class="content flex items-center justify-between gap-x-1">
+      <div class="relative w-[100rpx] self-stretch">
+        <image
+          class="absolute inset-0 h-full w-full rounded-md"
+          mode="aspectFill"
+          :src="data?.image"
+        />
       </div>
-      <div class="card-footer">
-        <div>{{ data?.vehicle_type }}</div>
-        <div class="fee">总费用</div>
+      <div class="middle flex flex-col">
+        <span class="title mb-[10rpx]" :class="showFullTitle ? 'line-clamp-1' : ''">
+          {{ data.title }}
+        </span>
+        <span class="guide line-clamp-2">{{ data.goods_info?.guide }}</span>
+      </div>
+      <div class="right">
+        <div v-if="showStatus" class="status" :class="ORDER_STATUS_MAP[data.status!].type">
+          {{ data.status_text }}
+        </div>
+        <div class="total">共 {{ data.number }} 件</div>
       </div>
     </div>
-
-    <!-- 分隔线 -->
-    <div class="card-divider" />
-
-    <!-- 卡片底部 -->
-    <div class="card-bottom">
-      <div class="fee-row">
-        <div class="fee-item">
-          <span class="fee-label">工时费</span>
-          <span class="fee-value">¥{{ data?.hour_price }}</span>
-          <span
-            v-if="type == 2"
-            class="status-tag"
-            :class="[data?.hour_price_settle == 0 ? 'pending' : 'settled']"
-          >
-            {{ data?.hour_price_settle == 0 ? '待结算' : '已结算' }}
-          </span>
-        </div>
-        <div class="fee-sep" />
-        <div class="fee-item">
-          <span class="fee-label">奖励金</span>
-          <span class="fee-value">¥{{ data?.reward_price }}</span>
-          <span
-            v-if="type == 2"
-            class="status-tag"
-            :class="[data?.reward_price_settle == 0 ? 'pending' : 'settled']"
-          >
-            {{ data?.reward_price_settle == 0 ? '待结算' : '已结算' }}
-          </span>
-        </div>
-      </div>
-      <div class="order-row">
-        <span>订单号：{{ data?.order_sn }}</span>
-        <span class="ml-1 text-[var(--uvt-primary-color)]" @click="copy(data?.order_sn!)">
-          复制
-        </span>
-      </div>
-    </div>
+    <div class="price">合计：￥{{ data.price }}</div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { copy } from '@/utils/uni'
+import { ORDER_STATUS_MAP } from '@/const'
 
 interface IProps {
-  data?: Partial<IOrderItem>
-  type?: string | number
+  data?: Partial<IOrderInfo>
+  showStatus?: boolean
+  showFullTitle?: boolean
 }
 withDefaults(defineProps<IProps>(), {
-  type: 1,
   data: () => ({}),
+  showStatus: false,
+  showFullTitle: false,
 })
+
+const emit = defineEmits<{
+  // 对象的值类型是元组（tuple），代表 emit 时传递的参数列表类型
+  click: [] // emit('click') — 无参数
+  // change: [id: number] // emit('change', 1) — 一个参数
+  // update: [id: number, name: string] // emit('update', 1, '张三') — 两个参数
+}>()
 </script>
+
+<style lang="scss" scoped>
+.orde-info {
+  .content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 8rpx;
+    margin-bottom: 25rpx;
+
+    .middle {
+      width: 65%;
+
+      .title {
+        font-size: 31rpx;
+        color: #000000;
+      }
+      .guide {
+        font-weight: 500;
+        font-size: 23rpx;
+        color: rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    .right {
+      .status {
+        padding: 5rpx 15rpx;
+        border-radius: 22rpx;
+        font-weight: 500;
+        font-size: 20rpx;
+        margin-bottom: 12rpx;
+
+        &.todo {
+          background: #fff1dd;
+          color: #ffa525;
+        }
+
+        &.refund {
+          background: #efefef;
+          color: rgba(0, 0, 0, 0.4);
+        }
+
+        &.aftersale {
+          background: #fff1e4;
+          color: #d0a173;
+        }
+
+        &.complete {
+          background: #f6ffed;
+          color: #389e0d;
+        }
+      }
+
+      .total {
+        font-weight: 500;
+        font-size: 23rpx;
+        color: rgba(0, 0, 0, 0.4);
+        text-align: right;
+      }
+    }
+  }
+
+  .price {
+    width: 100%;
+    font-weight: bold;
+    font-size: 27rpx;
+    color: rgba(0, 0, 0, 0.7);
+    text-align: right;
+  }
+}
+</style>

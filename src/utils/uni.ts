@@ -30,6 +30,10 @@ export function navTo(url: string, needToken = true) {
   })
 }
 
+export function back() {
+  uni.navigateBack()
+}
+
 export function switchTab(url: string, needToken = true) {
   if (needToken) {
     const token = uni.getStorageSync(APP_TOKEN_KEY) || {}

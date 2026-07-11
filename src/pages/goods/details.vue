@@ -1,5 +1,6 @@
 <template>
   <AppContainer>
+    <div class="back i-mdi-chevron-left" :style="{ top: `${iconTop}px` }" @click="back" />
     <image class="banner" mode="aspectFill" :src="goodsDetails.image" />
     <div class="price">
       <div class="ml-3 mt-4">
@@ -72,8 +73,15 @@
 import { getGoodsDetailsRes } from '@/api'
 import { useLogin } from '@/hooks/useLogin'
 import { useAppStore } from '@/stores/app'
-import { addHtmlClassName, longPressImage, navTo } from '@/utils/uni'
+import { addHtmlClassName, back, getMenuButtonInfo, longPressImage, navTo } from '@/utils/uni'
 
+const iconTop = computed(() => {
+  const data = getMenuButtonInfo()
+  // data.top 胶囊距离顶部得距离
+  // data.height / 2 胶囊自身高度的一半
+  // 15 图标自身高度的一半
+  return data.top + data.height / 2 - 15
+})
 const { appToken } = storeToRefs(useAppStore())
 const { bindMobileVisible, login, getPhoneNumber } = useLogin(() => {
   navTo(`/pages/goods/reserve?id=${goodsDetails.value.id}`)
@@ -102,6 +110,14 @@ onShareAppMessage(() => {
 </script>
 
 <style lang="scss" scoped>
+.back {
+  color: #fff;
+  width: 60rpx;
+  height: 60rpx;
+  position: absolute;
+  left: 20rpx;
+}
+
 .banner {
   width: 100%;
   height: 450rpx;

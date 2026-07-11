@@ -65,6 +65,9 @@ importers:
       dayjs:
         specifier: ^1.11.20
         version: 1.11.20
+      decimal.js:
+        specifier: ^10.6.0
+        version: 10.6.0
       es-toolkit:
         specifier: ^1.45.1
         version: 1.45.1

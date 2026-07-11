@@ -17,3 +17,18 @@ export const INVOICE_MAP = INVOICE_TYPES.reduce<Record<string, InvoiceType>>((me
   memo[current.key] = current as InvoiceType
   return memo
 }, {})
+
+export const ORDER_STATUS_LIST = [
+  { key: 0, label: '待付款', type: 'todo' },
+  { key: 1, label: '已完成', type: 'complete' },
+  { key: 2, label: '已退款', type: 'refund' },
+  { key: 3, label: '已售后', type: 'aftersale' },
+]
+
+export const ORDER_STATUS_MAP = ORDER_STATUS_LIST.reduce<Record<string, InvoiceType>>(
+  (memo, current) => {
+    memo[current.key] = current as InvoiceType
+    return memo
+  },
+  {},
+)

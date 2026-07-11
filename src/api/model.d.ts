@@ -1,3 +1,14 @@
+interface IPageParams {
+  page: number
+  limit: number
+  [key: string]: any
+}
+
+interface IPageData<T> {
+  total: number
+  data: T[]
+}
+
 interface ILoginReqData {
   account: string
   password: string
@@ -40,40 +51,52 @@ interface IGoodsInfo {
   course_ids: string
   status_text: string
   goods_type_text: string
+  course_list: ICourseInfo[]
 }
 
-interface IPageParams {
-  page: number
-  limit: number
-  [key: string]: any
-}
-
-interface IPageData<T> {
-  total: number
-  data: T[]
-}
-
-interface IOrderItem {
+interface ICourseInfo {
   id: number
-  hour_price: string
-  hour_price_settle: string | number
-  reward_price: string
-  reward_price_settle: string | number
-  total_amount: string
+  price: string
+  status: string
+  status_text: string
+  title: string
+  restrict: number
+}
+
+interface IPayRequest {
+  goods_id: number
+  course_id: number
+  number: number
+  reserve_time: string
+  user_name: string
+  user_mobile: string
+}
+
+interface IOrderInfo extends IGoodsInfo {
+  is_pay: string
+  is_pay_text: string
+  number: string
   order_sn: string
-  product_name: string
-  service_name: string
-  vehicle_type: string
-  start_front_photos: string
-  start_back_photos: string
-  start_side_photos: string[]
-  end_front_photos: string
-  end_back_photos: string
-  end_side_photos: string[]
-  plate_number: string
-  frame_photo: string
-  aftersale_type: number
-  [key: string]: any
+  pay_sn: string
+  pay_time: string
+  reserve_time: string
+  status: string | number
+  status_text: string
+  total: string
+  user_id: string
+  user_mobile: string
+  user_name: string
+  goods_info: IGoodsInfo
+  createtime: number
+}
+
+interface IAfterSaleReqData {
+  order_id: number
+  after_type: string
+  after_renson: string
+  after_explain: string
+  after_images: string[] | string
+  _after_images_list?: string[]
 }
 
 type OrderReqData = {

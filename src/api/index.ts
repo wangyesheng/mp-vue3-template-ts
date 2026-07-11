@@ -60,7 +60,24 @@ export function getGoodsDetailsRes(goods_id: string | number): Promise<IGoodsInf
     },
   })
 }
-export function getOrdersRes(data: IPageParams): Promise<IPageData<IOrderItem>> {
+
+export function callPayRes(data: IPayRequest): Promise<any> {
+  return request({
+    url: '/api/order/pay',
+    method: 'post',
+    data,
+  })
+}
+
+export function repayRes(order_id: number | string): Promise<any> {
+  return request({
+    url: '/api/order/repay',
+    method: 'post',
+    data: { order_id },
+  })
+}
+
+export function getOrdersRes(data: IPageParams): Promise<IPageData<IOrderInfo>> {
   return request({
     url: '/api/order/list',
     method: 'get',
@@ -68,13 +85,52 @@ export function getOrdersRes(data: IPageParams): Promise<IPageData<IOrderItem>> 
   })
 }
 
-export function getOrderInfoRes(order_id: number | string): Promise<IOrderItem> {
+export function cancelOrderRes(order_id: number): Promise<any> {
+  return request({
+    url: '/api/order/cancel',
+    method: 'post',
+    data: {
+      order_id,
+    },
+  })
+}
+
+export function getOrderInfoRes(order_id: number | string): Promise<IOrderInfo> {
   return request({
     url: '/api/order/detail',
     method: 'get',
     data: {
       order_id,
     },
+  })
+}
+
+export function applyAfterSaleRes(data: IAfterSaleReqData): Promise<IOrderInfo> {
+  return request({
+    url: '/api/order/apply_after',
+    method: 'post',
+    data,
+  })
+}
+
+export function getAfterSaleTypesRes(): Promise<any> {
+  return request({
+    url: '/api/order_after/after_type_list',
+    method: 'get',
+  })
+}
+
+export function getAfterSaleReasonsRes(): Promise<any> {
+  return request({
+    url: '/api/order_after/after_reason_list',
+    method: 'get',
+  })
+}
+
+export function submitAfterSaleRes(): Promise<any> {
+  return request({
+    url: '/api/order_after/apply_after',
+    method: 'get',
   })
 }
 
@@ -134,7 +190,7 @@ export function completeHandleAfterSaleRes(aftersale_id: number): Promise<any> {
   })
 }
 
-export function getInvoiceListRes(data: IPageParams): Promise<IOrderItem[]> {
+export function getInvoiceListRes(data: IPageParams): Promise<IOrderInfo[]> {
   return request({
     url: '/api/invoice/list',
     method: 'get',
@@ -170,7 +226,7 @@ export function getOrderSummaryRes(month: string): Promise<ISummaryInfo> {
   })
 }
 
-export function getOrderSummaryListRes(data: IPageParams): Promise<IOrderItem[]> {
+export function getOrderSummaryListRes(data: IPageParams): Promise<IOrderInfo[]> {
   return request({
     url: '/api/order/settle_list',
     method: 'get',
@@ -186,14 +242,14 @@ export function updatePasswordRes(data: IPasswordInfo): Promise<any> {
   })
 }
 
-export function getUserProtocolRes(): Promise<IOrderItem[]> {
+export function getUserProtocolRes(): Promise<IOrderInfo[]> {
   return request({
     url: '/api/index/user_agreement',
     method: 'get',
   })
 }
 
-export function getPrivateProtocolRes(): Promise<IOrderItem[]> {
+export function getPrivateProtocolRes(): Promise<IOrderInfo[]> {
   return request({
     url: '/api/index/privacy_agreement ',
     method: 'get',
