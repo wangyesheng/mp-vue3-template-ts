@@ -64,18 +64,20 @@
 
       <!-- 底部版权 -->
       <view class="footer">
-        <nut-checkbox v-model="isAgree" icon-size="14">
-          <text class="privacy-text">
-            登录即代表同意
-            <text class="privacy-link" @click.stop="navTo(`/pages/login/richtext?type=1`, false)">
-              《用户协议》
+        <nut-animate type="shake" :show="showAnimate">
+          <nut-checkbox v-model="isAgree" icon-size="14">
+            <text class="privacy-text">
+              登录即代表同意
+              <text class="privacy-link" @click.stop="navTo(`/pages/login/richtext?type=1`, false)">
+                《用户协议》
+              </text>
+              和
+              <text class="privacy-link" @click.stop="navTo(`/pages/login/richtext?type=2`, false)">
+                《隐私政策》
+              </text>
             </text>
-            和
-            <text class="privacy-link" @click.stop="navTo(`/pages/login/richtext?type=2`, false)">
-              《隐私政策》
-            </text>
-          </text>
-        </nut-checkbox>
+          </nut-checkbox>
+        </nut-animate>
       </view>
     </view>
   </app-container>
@@ -85,23 +87,29 @@
 import { debounce } from 'es-toolkit'
 import { loginRes } from '@/api'
 import { useAppStore } from '@/stores/app'
-import { navTo, toast } from '@/utils/uni'
+import { navTo } from '@/utils/uni'
 
 const appStore = useAppStore()
 
 const loginParams = ref<ILoginReqData>({
-  account: '',
-  password: '',
+  account: '15895347201',
+  password: '123456',
   platform_type: '2',
 })
 const showPassword = ref(false)
 const loading = ref(false),
-  isAgree = ref(false)
+  isAgree = ref(false),
+  showAnimate = ref(false)
 
 const login = debounce(async () => {
   try {
     if (!isAgree.value) {
-      return toast('请先阅读并同意用户协议与隐私政策！')
+      showAnimate.value = true
+      uni.vibrateShort({ type: 'medium' })
+      setTimeout(() => {
+        showAnimate.value = false
+      })
+      return
     }
     loading.value = true
     const data = await loginRes(loginParams.value)

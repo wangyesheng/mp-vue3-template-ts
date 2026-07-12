@@ -7,7 +7,7 @@
         </div>
 
         <div class="flex-1">
-          <div class="mb-1 text-base font-bold tracking-tight text-[#121836]">
+          <div class="mb-2 text-base font-bold tracking-tight text-[#121836]">
             {{ appUser?.nickname }}
           </div>
           <div class="flex items-center text-sm text-[#888]">
@@ -15,9 +15,20 @@
           </div>
         </div>
 
-        <nut-button plain size="mini" type="primary" @click="navTo('/pages/password/index')">
-          修改密码
-        </nut-button>
+        <div class="action flex flex-col gap-y-2">
+          <nut-button plain size="mini" type="primary" @click="navTo('/pages/password/index')">
+            <div class="flex items-center gap-x-1">
+              <span class="i-mdi-lock-outline"></span>
+              <span>修改密码</span>
+            </div>
+          </nut-button>
+          <nut-button plain size="mini" @click="appStore.logout">
+            <div class="flex items-center gap-x-1">
+              <span class="i-mdi-logout"></span>
+              <span>退出登录</span>
+            </div>
+          </nut-button>
+        </div>
       </div>
 
       <div class="section">
@@ -237,8 +248,8 @@ onPullDownRefresh(getOrderSummary)
 
     .avatar {
       position: relative;
-      width: 130rpx;
-      height: 130rpx;
+      width: 140rpx;
+      height: 140rpx;
       border: 4rpx solid #fff;
       padding: 5rpx;
       border-radius: 50%;
@@ -247,6 +258,14 @@ onPullDownRefresh(getOrderSummary)
         width: 100%;
         height: 100%;
         border-radius: 50%;
+      }
+    }
+
+    .action {
+      :deep() {
+        .nut-button {
+          background: transparent !important;
+        }
       }
     }
   }
@@ -271,7 +290,7 @@ onPullDownRefresh(getOrderSummary)
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20rpx 30rpx;
+    padding: 10rpx 30rpx;
     background: linear-gradient(135deg, #fffaed, #ffe3be);
     border: 2rpx solid #ffc375;
     border-radius: 20rpx;
@@ -288,7 +307,7 @@ onPullDownRefresh(getOrderSummary)
 
       .entry-info {
         .entry-title {
-          margin-bottom: 5rpx;
+          margin-bottom: 2rpx;
           font-size: 28rpx;
           font-weight: 700;
           color: #f28519;
@@ -324,7 +343,7 @@ onPullDownRefresh(getOrderSummary)
     }
 
     .order-card {
-      padding: 32rpx;
+      padding: 20rpx 30rpx;
       background: #fff;
       border-radius: 32rpx;
       box-shadow: 0 4rpx 24rpx rgb(0 0 0 / 3%);

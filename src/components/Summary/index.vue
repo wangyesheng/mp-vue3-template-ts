@@ -55,7 +55,7 @@ const _props = withDefaults(defineProps<ISummaryProps>(), {
 <style lang="scss" scoped>
 .summary-card {
   position: relative;
-  padding: 30rpx 40rpx;
+  padding: 25rpx 40rpx;
   overflow: hidden;
   background: linear-gradient(140deg, #22c55e 0%, #16a34a 100%);
   border-radius: 28rpx;
@@ -96,7 +96,7 @@ const _props = withDefaults(defineProps<ISummaryProps>(), {
         }
 
         .amount {
-          font-size: 60rpx;
+          font-size: 50rpx;
           font-weight: 700;
           line-height: 1;
           color: #fff;
@@ -156,7 +156,7 @@ const _props = withDefaults(defineProps<ISummaryProps>(), {
 
   .summary-divider {
     height: 1rpx;
-    margin: 32rpx 0;
+    margin: 20rpx 0;
     background: rgb(255 255 255 / 20%);
   }
 
