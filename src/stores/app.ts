@@ -22,7 +22,6 @@ export const useAppStore = defineStore('auth', () => {
   function logout() {
     setAppToken()
     setAppUser()
-    uni.reLaunch({ url: '/pages/login/index' })
   }
 
   /** 等页面 navigateBack 后，列表需要强制刷新时置位 */

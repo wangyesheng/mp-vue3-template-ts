@@ -19,7 +19,7 @@ export function copy(content: string, tips = '复制成功') {
 
 export function navTo(url: string, needToken = true) {
   if (needToken) {
-    const token = uni.getStorageSync(APP_TOKEN_KEY) || {}
+    const token = uni.getStorageSync(APP_TOKEN_KEY)
     if (!token) {
       return toast('请授权登录')
     }
@@ -36,7 +36,7 @@ export function back() {
 
 export function switchTab(url: string, needToken = true) {
   if (needToken) {
-    const token = uni.getStorageSync(APP_TOKEN_KEY) || {}
+    const token = uni.getStorageSync(APP_TOKEN_KEY)
     if (!token) {
       return toast('请授权登录')
     }

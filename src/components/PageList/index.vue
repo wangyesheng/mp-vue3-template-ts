@@ -1,6 +1,6 @@
 <template>
   <view v-if="data?.length > 0" id="pageListWrap" class="page-list-wrap">
-    <view v-if="renderType == 'text'" class="page-inner" :style="{ '--item-gap': `${gap}rpx` }">
+    <view v-if="renderType == 'text'" class="page-inner" :style="{ '--item-gap': `${gap / 2}px` }">
       <view v-for="item in data" :key="getItemKey(item)" :style="getPageItemStyle()">
         <slot name="item" :data="item" />
       </view>
