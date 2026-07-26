@@ -232,7 +232,6 @@ async function getAfterSaleCount() {
   afterSaleBadgeNumber.value = data
 }
 async function runLoopRequest() {
-  await getAfterSaleCount()
   appStore.setGlobalIntervalId()
   const intervalId: number = setInterval(async () => {
     await getAfterSaleCount()
@@ -250,7 +249,8 @@ onShow(() => {
     refresh()
   }
   getOrderSummary()
-  runLoopRequest()
+  getAfterSaleCount()
+  if (!import.meta.env.DEV) runLoopRequest()
 })
 
 onHide(() => {

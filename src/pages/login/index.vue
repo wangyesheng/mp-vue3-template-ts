@@ -92,8 +92,8 @@ import { navTo } from '@/utils/uni'
 const appStore = useAppStore()
 
 const loginParams = ref<ILoginReqData>({
-  account: '15895347201',
-  password: '123456',
+  account: '',
+  password: '',
   platform_type: '2',
 })
 const showPassword = ref(false)

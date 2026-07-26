@@ -24,6 +24,7 @@ export const useAppStore = defineStore('auth', () => {
     if (!value) clearInterval(globalIntervalId.value)
     globalIntervalId.value = value
   }
+
   function logout() {
     setGlobalIntervalId()
     setAppToken()

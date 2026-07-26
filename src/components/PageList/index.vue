@@ -143,6 +143,7 @@ async function getData(page?: number) {
   try {
     pageInfo.value.loading = true
     if (page == 1) {
+      data.value = []
       pageInfo.value.page = 1
       pageInfo.value.end = false
     }

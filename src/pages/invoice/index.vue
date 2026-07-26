@@ -14,16 +14,16 @@
             </div>
           </div>
           <div class="bottom flex items-center">
-            <div class="flex flex-1 flex-col items-start">
+            <div class="flex flex-1 flex-col items-center">
               <span>工时费</span>
               <span>¥ {{ invoiceOverviewInfo.hour_uninvoiced_amount }}</span>
-              <span class="count">{{ invoiceOverviewInfo.hour_uninvoiced_count }} 单未开</span>
+              <span class="count">{{ invoiceOverviewInfo.hour_uninvoiced_count }}单未开</span>
             </div>
             <nut-divider direction="vertical" />
-            <div class="flex flex-1 flex-col items-end">
+            <div class="flex flex-1 flex-col items-center">
               <span>奖励金</span>
               <span>¥ {{ invoiceOverviewInfo.reward_uninvoiced_amount }}</span>
-              <span class="count">{{ invoiceOverviewInfo.reward_uninvoiced_count }} 单未开</span>
+              <span class="count">{{ invoiceOverviewInfo.reward_uninvoiced_count }}单未开</span>
             </div>
           </div>
         </div>
@@ -38,26 +38,26 @@
             </div>
           </div>
           <div class="bottom flex items-center">
-            <div class="flex flex-1 flex-col items-start">
+            <div class="flex flex-1 flex-col items-center">
               <span>工时费</span>
               <span>¥ {{ invoiceOverviewInfo.hour_invoiced_amount }}</span>
-              <span class="count">{{ invoiceOverviewInfo.hour_invoiced_count }} 单已开</span>
+              <span class="count">{{ invoiceOverviewInfo.hour_invoiced_count }}单已开</span>
             </div>
             <nut-divider direction="vertical" />
-            <div class="flex flex-1 flex-col items-end">
+            <div class="flex flex-1 flex-col items-center">
               <span>奖励金</span>
               <span>¥ {{ invoiceOverviewInfo.reward_invoiced_amount }}</span>
-              <span class="count"> {{ invoiceOverviewInfo.reward_invoiced_count }} 单已开 </span>
+              <span class="count">{{ invoiceOverviewInfo.reward_invoiced_count }}单已开 </span>
             </div>
           </div>
         </div>
       </div>
 
-      <nut-tabs v-if="currentMonth" v-model="checkedInvoiceTabKey">
+      <nut-tabs v-if="currentMonth" v-model="currentInvoiceType">
         <nut-tab-pane v-for="item in invoiceTypes" :key="item.key" :title="item.label">
-          <div v-if="checkedInvoiceTabKey == item.key" class="orderType mb-3">
+          <div class="orderType mb-3 ml-3">
             <nut-radio-group
-              v-model="currentOrderType"
+              v-model="item.activeOrderType"
               direction="horizontal"
               @change="onRadioGroupChange"
             >
@@ -75,12 +75,12 @@
           <page-list
             :ref="(ref) => setPageListRef(item, ref)"
             :api="getInvoiceListRes"
-            :params="{ month: currentMonth, is_invoiced: item.key, type: currentOrderType }"
-            :active="checkedInvoiceTabKey == item.key"
+            :params="{ month: currentMonth, is_invoiced: item.key, type: item.activeOrderType }"
+            :active="currentInvoiceType == item.key"
             :render-type="item.key == 0 || item.key == 3 ? 'checkbox' : 'text'"
           >
             <template #item="{ data }">
-              <OrderInfo type="1" :data="data" :order-type="currentOrderType" />
+              <OrderInfo type="1" :data="data" :order-type="item.activeOrderType" />
             </template>
           </page-list>
         </nut-tab-pane>
@@ -93,11 +93,7 @@
           size="large"
           type="primary"
           custom-color="linear-gradient(135deg, #22c55e, #16a34a)"
-          @tap="
-            navTo(
-              `/pages/invoice/apply?ids=${currentSelectedInvoiceKeys.join()}&type=${currentOrderType}`,
-            )
-          "
+          @click="onToApply"
         >
           {{ isReturn ? '重新提交' : '开具发票' }}
         </nut-button>
@@ -115,7 +111,9 @@ import { INVOICE_TYPES } from '@/const'
 import { useAppStore } from '@/stores/app'
 import { navTo } from '@/utils/uni'
 
-interface InvoiceType extends InvoiceTypeBase, PageListInstanceHolder {}
+interface InvoiceType extends InvoiceTypeBase, PageListInstanceHolder {
+  activeOrderType: ORDER_TYPE_KEY
+}
 interface OrderType extends PageListInstanceHolder {
   key: ORDER_TYPE_KEY
   label: string
@@ -123,7 +121,7 @@ interface OrderType extends PageListInstanceHolder {
 
 const appStore = useAppStore()
 const invoiceTypes = ref<InvoiceType[]>(
-    INVOICE_TYPES.map((x) => ({ ...x, instance: null }) as InvoiceType),
+    INVOICE_TYPES.map((x) => ({ ...x, instance: null, activeOrderType: 'hour' }) as InvoiceType),
   ),
   orderTypes = ref<OrderType[]>([
     { key: 'hour', label: '工时费', instance: null },
@@ -131,11 +129,10 @@ const invoiceTypes = ref<InvoiceType[]>(
   ])
 const currentMonth = ref(),
   invoiceOverviewInfo = ref<Partial<ISummaryInfo>>({}),
-  checkedInvoiceTabKey = ref(0),
-  currentOrderType = ref<ORDER_TYPE_KEY>('hour')
+  currentInvoiceType = ref(0)
 
 const currentInvoiceTab = computed(() => {
-    const tab = invoiceTypes.value.find((x) => x.key == checkedInvoiceTabKey.value)
+    const tab = invoiceTypes.value.find((x) => x.key == currentInvoiceType.value)
     return tab
   }),
   isReturn = computed(() => currentInvoiceTab.value?.key == 3),
@@ -143,26 +140,40 @@ const currentInvoiceTab = computed(() => {
     return currentInvoiceTab.value?.instance?.getSelectedKeys() ?? []
   })
 
-watch(() => currentMonth.value, getInvoiceOverview)
-
 async function getInvoiceOverview() {
   if (!currentMonth.value) return
   const data = await getInvoiceSummaryRes(currentMonth.value)
   invoiceOverviewInfo.value = data
 }
 
-function onRadioGroupChange() {
+async function onRadioGroupChange() {
   if ([0, 3].some((value) => value == currentInvoiceTab.value?.key)) {
     currentInvoiceTab.value?.instance?.setSelectedKeys()
   }
-  currentInvoiceTab.value?.instance?.refresh()
+  await currentInvoiceTab.value?.instance?.refresh()
 }
 
+function onToApply() {
+  navTo(
+    `/pages/invoice/apply?ids=${currentSelectedInvoiceKeys.value.join()}&type=${currentInvoiceTab.value?.activeOrderType}`,
+  )
+}
+
+async function refresh(shouldRefreshList = true) {
+  await getInvoiceOverview()
+  if (shouldRefreshList) await currentInvoiceTab.value?.instance?.refresh()
+}
+
+watch(
+  () => currentMonth.value,
+  async (_newValue, oldValue) => {
+    // 规避初始化渲染 list 接口请求两次
+    await refresh(!!oldValue)
+  },
+)
+
 onShow(() => {
-  if (appStore.checkNeedRefresh(false)) {
-    getInvoiceOverview()
-    currentInvoiceTab.value?.instance?.refresh()
-  }
+  if (appStore.checkNeedRefresh(false)) refresh()
 })
 
 onPullDownRefresh(getInvoiceOverview)
@@ -202,6 +213,14 @@ onPullDownRefresh(getInvoiceOverview)
     flex-direction: column;
     row-gap: 10rpx;
 
+    .count {
+      padding: 2rpx 4rpx;
+      border-radius: 5rpx;
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+    }
+
     &.uninvoiced {
       .icon {
         background: #fff7ed;
@@ -211,12 +230,10 @@ onPullDownRefresh(getInvoiceOverview)
         color: #f97316;
       }
 
-      // .count {
-      //   background: #fff7ed;
-      //   padding: 2rpx 4rpx;
-      //   color: #f97316;
-      //   border-radius: 2rpx;
-      // }
+      .count {
+        background: #fff7ed;
+        color: #f97316;
+      }
     }
 
     &.invoiced {
@@ -228,12 +245,10 @@ onPullDownRefresh(getInvoiceOverview)
         color: #22c55e;
       }
 
-      // .count {
-      //   background: #f0fdf4;
-      //   padding: 2rpx 4rpx;
-      //   color: #22c55e;
-      //   border-radius: 5rpx;
-      // }
+      .count {
+        background: #f0fdf4;
+        color: #22c55e;
+      }
     }
 
     .top {
