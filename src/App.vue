@@ -1,39 +1,6 @@
 <script setup lang="ts">
-// import { useAppStore } from '@/stores/app'
-
-// const LOGIN_PAGE = '/pages/login/index'
-// const WHITE_LIST = [LOGIN_PAGE]
-
-// function createAuthInterceptor(type: string) {
-//   uni.addInterceptor(type, {
-//     invoke(args: { url: string }) {
-//       console.log('app - invoke')
-
-//       const path = args.url.split('?')[0]
-//       if (WHITE_LIST.some((p) => path.endsWith(p))) {
-//         return
-//       }
-//       const appStore = useAppStore()
-//       if (!appStore.appToken) {
-//         uni.reLaunch({ url: LOGIN_PAGE })
-//         return false
-//       }
-//     },
-//   })
-// }
-
-onLaunch(() => {
-  // const appStore = useAppStore()
-  // // 注册路由拦截
-  // createAuthInterceptor('navigateTo')
-  // createAuthInterceptor('redirectTo')
-  // createAuthInterceptor('reLaunch')
-  // createAuthInterceptor('switchTab')
-  // // 启动时检查登录状态
-  // if (!appStore.appToken) {
-  //   console.log('app - onLaunch')
-  //   uni.reLaunch({ url: LOGIN_PAGE })
-  // }
+onHide(() => {
+  console.log('app hide')
 })
 </script>
 

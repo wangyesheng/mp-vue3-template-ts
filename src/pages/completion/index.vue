@@ -65,7 +65,11 @@
               />
             </div>
 
-            <div v-else class="photo-placeholder">
+            <div
+              v-else
+              class="photo-placeholder"
+              @tap="onClickImage(photo.key, photo.index, photo.type as ActionType)"
+            >
               <div class="placeholder-icon">
                 <text class="i-mdi-camera text-[#666]"></text>
               </div>

@@ -19,13 +19,13 @@
         <div class="popup-section-title justify-between">
           <span> 我方开票信息 </span>
           <span
-            class="text-xs font-normal text-[var(--uvt-primary-color)]"
+            class="text-sm font-normal text-[var(--uvt-primary-color)]"
             @click="onCopyBillingInfo"
           >
             点击复制
           </span>
         </div>
-        <div class="info-card">
+        <div class="info-card" @click="onCopyBillingInfo">
           <div v-for="(item, index) in invoiceInfo.invoice_info" :key="index" class="info-row">
             <span class="info-label">{{ item.label }}</span>
             <span class="info-value">{{ item.value }}</span>
@@ -87,6 +87,7 @@
 
 <script setup lang="ts">
 import { applyInvoiceRes, getInvoiceDetailRes } from '@/api'
+import type { ORDER_TYPE_KEY } from '@/const'
 import { useUploader } from '@/hooks/useUploader'
 import { useAppStore } from '@/stores/app'
 import { copy } from '@/utils/uni'
@@ -101,6 +102,7 @@ const invoiceReqData = ref({
     invoice_number: '',
     invoice_file: '',
     _invoice_file: '',
+    type: 'hour',
   }),
   loading = ref(false)
 
@@ -157,9 +159,10 @@ function onCopyBillingInfo() {
   copy(data, '开票信息复制成功！')
 }
 
-onLoad(async ({ ids }: { ids?: string } = {}) => {
+onLoad(async ({ ids, type }: { ids?: string; type?: ORDER_TYPE_KEY } = {}) => {
   invoiceReqData.value.order_ids = ids!
-  const data = await getInvoiceDetailRes(ids!)
+  invoiceReqData.value.type = type!
+  const data = await getInvoiceDetailRes(ids!, type!)
   invoiceInfo.value = data
 })
 </script>

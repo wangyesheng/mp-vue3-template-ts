@@ -36,7 +36,7 @@
           <span class="title">结算概览</span>
           <span class="more" @click="navTo('/pages/settlement/index')">查看全部</span>
         </div>
-        <Summary :data="summaryInfo" />
+        <Summary :data="summaryInfo" @click="navTo('/pages/settlement/index')" />
       </div>
 
       <div class="section">
@@ -46,8 +46,8 @@
             <div class="entry-info">
               <div class="entry-title">待开发票</div>
               <div class="entry-sub">
-                <span v-if="summaryInfo.un_invoiced_count ?? 0 > 0">
-                  本月有 {{ summaryInfo.un_invoiced_count }} 单待开票，点击前往处理
+                <span v-if="summaryInfo.uninvoiced_count ?? 0 > 0">
+                  本月有 {{ summaryInfo.uninvoiced_count }} 单待开票，点击前往处理
                 </span>
                 <span v-else>本月暂无发票待开，点击查看往期开票数据</span>
               </div>
@@ -63,123 +63,127 @@
           <span class="title">订单管理</span>
         </div>
 
-        <nut-tabs v-model="currentOrderType" auto-height>
-          <nut-tab-pane
-            v-for="item in orderTypes"
-            :key="item.key"
-            :title="item.label"
-            :pane-key="item.key"
-            :custom-class="currentOrderType == item.key ? 'mount' : 'unmount'"
-          >
-            <PageList
-              :ref="(el) => setPageListRef(item, el)"
-              :api="getOrdersRes"
-              :active="currentOrderType == item.key"
-              :params="{ status: item.key }"
+        <div class="order-type">
+          <div v-if="afterSaleBadgeNumber > 0" class="order-badge">
+            {{ afterSaleBadgeNumber }}
+          </div>
+          <nut-tabs v-model="currentOrderType" auto-height>
+            <nut-tab-pane
+              v-for="item in orderTypes"
+              :key="item.key"
+              :title="item.label"
+              :pane-key="item.key"
+              :custom-class="currentOrderType == item.key ? 'mount' : 'unmount'"
             >
-              <template #item="{ data }">
-                <div class="order-card">
-                  <div class="card-header">
-                    <div class="car-info">
-                      <div class="info">
-                        <div class="name-wrap">
-                          <span class="name">{{ data.vehicle_type }}</span>
-                        </div>
-                        <div class="sn">
-                          <span>订单号：{{ data.order_sn }}</span>
-                          <span class="copy" @click="copy(data.order_sn)">复制</span>
+              <PageList
+                :ref="(el) => setPageListRef(item, el)"
+                :api="getOrdersRes"
+                :active="currentOrderType == item.key"
+                :params="{ status: item.key }"
+              >
+                <template #item="{ data }">
+                  <div class="order-card">
+                    <div class="card-header">
+                      <div class="car-info">
+                        <div class="info">
+                          <div class="name-wrap">
+                            <span class="name">{{ data.vehicle_type }}</span>
+                          </div>
+                          <div class="sn">
+                            <span>订单号：{{ data.order_sn }}</span>
+                            <span class="copy" @click="() => copy(data.order_sn)">复制</span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    <span
-                      v-if="item.key == 4"
-                      class="status-tag"
-                      :class="[INVOICE_MAP[data.is_invoiced].type]"
-                    >
-                      {{ INVOICE_MAP[data.is_invoiced].label }}
-                    </span>
-                  </div>
-
-                  <div class="detail-list">
-                    <div class="detail-item">
-                      <span class="label">客户手机号</span>
-                      <span class="value">{{ data.user?.mobile }}</span>
-                    </div>
-                    <div class="detail-item">
-                      <span class="label">产品</span>
-                      <span class="value">{{ data.product_name }}</span>
-                    </div>
-                    <div class="detail-item">
-                      <span class="label">服务项目</span>
-                      <span class="value">{{ data.service_name }}</span>
-                    </div>
-                    <div class="detail-item">
-                      <span class="label">工时费</span>
-                      <span class="value fee">¥ {{ data.hour_price }}</span>
-                    </div>
-                    <div class="detail-item">
-                      <span class="label">奖励金</span>
-                      <span class="value fee">¥ {{ data.reward_price }}</span>
-                    </div>
-                  </div>
-
-                  <div v-if="item.key == 1" class="actions">
-                    <div class="inner">
-                      <nut-button plain size="large" @click="callPhone(data.user?.mobile)">
-                        联系客户
-                      </nut-button>
-                      <nut-button
-                        custom-color="#1a1a2e"
-                        size="large"
-                        @click="navTo(`/pages/completion/index?id=${data.id}&type=before`)"
+                      <!-- <span
+                        v-if="item.key == 4"
+                        class="status-tag"
+                        :class="[INVOICE_MAP[data.is_hour_invoiced].type]"
                       >
-                        开始施工 / 录入
+                        {{ INVOICE_MAP[data.is_hour_invoiced].label }}
+                      </span> -->
+                    </div>
+
+                    <div class="detail-list">
+                      <div class="detail-item">
+                        <span class="label">客户手机号</span>
+                        <span class="value">{{ data.user?.mobile }}</span>
+                      </div>
+                      <div class="detail-item">
+                        <span class="label">产品</span>
+                        <span class="value">{{ data.product_name }}</span>
+                      </div>
+                      <div class="detail-item">
+                        <span class="label">服务项目</span>
+                        <span class="value">{{ data.service_name }}</span>
+                      </div>
+                      <div class="detail-item">
+                        <span class="label">工时费</span>
+                        <span class="value fee">¥ {{ data.hour_price }}</span>
+                      </div>
+                      <div class="detail-item">
+                        <span class="label">奖励金</span>
+                        <span class="value fee">¥ {{ data.reward_price }}</span>
+                      </div>
+                    </div>
+
+                    <div v-if="item.key == 1" class="actions">
+                      <div class="inner">
+                        <nut-button plain size="large" @click="callPhone(data.user?.mobile)">
+                          联系客户
+                        </nut-button>
+                        <nut-button
+                          custom-color="#1a1a2e"
+                          size="large"
+                          @click="navTo(`/pages/completion/index?id=${data.id}&type=before`)"
+                        >
+                          开始施工 / 录入
+                        </nut-button>
+                      </div>
+                    </div>
+                    <div v-if="item.key == 2" class="actions">
+                      <nut-button
+                        block
+                        type="primary"
+                        size="large"
+                        @click="navTo(`/pages/completion/index?id=${data.id}&type=after`)"
+                      >
+                        完成施工
                       </nut-button>
                     </div>
+                    <div v-if="item.key == 5" class="text-right">
+                      <nut-tag v-if="data.aftersale_type == 0" round plain type="warning">
+                        待平台处理
+                      </nut-tag>
+                      <nut-button
+                        v-if="data.aftersale_type == 1"
+                        block
+                        plain
+                        type="success"
+                        size="large"
+                        @click="navTo(`/pages/after-sale/index?id=${data.aftersale_id}`)"
+                      >
+                        {{ data.handle_status < 2 ? '处理售后' : '查看售后' }}
+                      </nut-button>
+                      <nut-tag v-if="data.aftersale_type == 2" round plain type="warning">
+                        平台已更换新门店
+                      </nut-tag>
+                    </div>
                   </div>
-                  <div v-if="item.key == 2" class="actions">
-                    <nut-button
-                      block
-                      type="primary"
-                      size="large"
-                      @click="navTo(`/pages/completion/index?id=${data.id}&type=after`)"
-                    >
-                      完成施工
-                    </nut-button>
-                  </div>
-                  <div v-if="item.key == 5" class="text-right">
-                    <nut-tag v-if="data.aftersale_type == 0" round plain type="warning">
-                      待平台处理
-                    </nut-tag>
-                    <nut-button
-                      v-if="data.aftersale_type == 1"
-                      block
-                      plain
-                      type="success"
-                      size="large"
-                      @click="navTo(`/pages/after-sale/index?id=${data.aftersale_id}`)"
-                    >
-                      {{ data.handle_status < 2 ? '处理售后' : '查看售后' }}
-                    </nut-button>
-                    <nut-tag v-if="data.aftersale_type == 2" round plain type="warning">
-                      平台已更换新门店
-                    </nut-tag>
-                  </div>
-                </div>
-              </template>
-            </PageList>
-          </nut-tab-pane>
-        </nut-tabs>
+                </template>
+              </PageList>
+            </nut-tab-pane>
+          </nut-tabs>
+        </div>
       </div>
     </div>
   </app-container>
 </template>
 
 <script setup lang="ts">
-import { getOrdersRes, getOrderSummaryRes } from '@/api'
+import { getAfterSaleCountRes, getOrdersRes, getOrderSummaryRes } from '@/api'
 import { setPageListRef } from '@/components/PageList/instance'
 import type { PageListInstanceHolder } from '@/components/PageList/instance'
-import { INVOICE_MAP } from '@/const'
 import { useAppStore } from '@/stores/app'
 import { callPhone, copy, navTo } from '@/utils/uni'
 import dayjs from 'dayjs'
@@ -201,7 +205,8 @@ const orderTypes = ref<OrderType[]>([
     { key: 5, label: '售后', instance: null },
   ]),
   currentOrderType = ref<OrderTypeKey>(1),
-  summaryInfo = ref<Partial<ISummaryInfo>>({})
+  summaryInfo = ref<Partial<ISummaryInfo>>({}),
+  afterSaleBadgeNumber = ref(0)
 
 function refresh() {
   const current = orderTypes.value.find((x) => x.key == currentOrderType.value)
@@ -222,6 +227,19 @@ async function getOrderSummary() {
   }
 }
 
+async function getAfterSaleCount() {
+  const data = await getAfterSaleCountRes()
+  afterSaleBadgeNumber.value = data
+}
+async function runLoopRequest() {
+  await getAfterSaleCount()
+  appStore.setGlobalIntervalId()
+  const intervalId: number = setInterval(async () => {
+    await getAfterSaleCount()
+  }, 5000) as unknown as number
+  appStore.setGlobalIntervalId(intervalId)
+}
+
 onShow(() => {
   if (!appToken.value) {
     navTo('/pages/login/index')
@@ -231,8 +249,12 @@ onShow(() => {
   if (appStore.checkNeedRefresh()) {
     refresh()
   }
-
   getOrderSummary()
+  runLoopRequest()
+})
+
+onHide(() => {
+  appStore.setGlobalIntervalId()
 })
 
 onPullDownRefresh(getOrderSummary)
@@ -271,19 +293,6 @@ onPullDownRefresh(getOrderSummary)
   }
 
   ::v-deep() {
-    .nut-tab-pane {
-      padding: 0 !important;
-      margin-top: 10rpx !important;
-      background: transparent !important;
-
-      &.mount {
-        height: 100% !important;
-      }
-
-      &.unmount {
-        height: 0 !important;
-      }
-    }
   }
 
   .invoice-entry {
@@ -587,6 +596,25 @@ onPullDownRefresh(getOrderSummary)
             }
           }
         }
+      }
+    }
+
+    .order-type {
+      position: relative;
+      .order-badge {
+        position: absolute;
+        top: 20rpx;
+        right: 20rpx;
+        z-index: 9999;
+        background: #fa2c19;
+        width: 30rpx;
+        height: 30rpx;
+        font-size: 24rpx;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
       }
     }
   }

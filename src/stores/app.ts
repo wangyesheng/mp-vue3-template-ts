@@ -19,7 +19,13 @@ export const useAppStore = defineStore('auth', () => {
     setAppUser(user)
   }
 
+  const globalIntervalId = ref<number | undefined>()
+  function setGlobalIntervalId(value?: number | undefined) {
+    if (!value) clearInterval(globalIntervalId.value)
+    globalIntervalId.value = value
+  }
   function logout() {
+    setGlobalIntervalId()
     setAppToken()
     setAppUser()
     uni.reLaunch({ url: '/pages/login/index' })
@@ -43,6 +49,7 @@ export const useAppStore = defineStore('auth', () => {
   return {
     appUser,
     appToken,
+    setGlobalIntervalId,
     logout,
     setAppToken,
     setAppUser,

@@ -17,3 +17,5 @@ export const INVOICE_MAP = INVOICE_TYPES.reduce<Record<string, InvoiceType>>((me
   memo[current.key] = current as InvoiceType
   return memo
 }, {})
+
+export type ORDER_TYPE_KEY = 'hour' | 'reward'

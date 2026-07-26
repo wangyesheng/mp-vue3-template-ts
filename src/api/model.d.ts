@@ -101,14 +101,28 @@ interface IInvoiceApplyInfo {
 }
 
 interface ISummaryInfo {
-  total_amount: string
-  hour_amount: string
-  reward_amount: string
-  un_invoiced_amount: string
-  un_invoiced_count: number
-  invoiced_amount: number
-  invoiced_count: number
   current_month: string
+  total_amount: string
+
+  hour_settled_amount: number
+  hour_total: number
+  hour_unsettled_amount: number
+  reward_settled_amount: number
+  reward_total: number
+  reward_unsettled_amount: number
+
+  hour_invoiced_amount: number
+  hour_invoiced_count: number
+  hour_uninvoiced_amount: number
+  hour_uninvoiced_count: number
+  reward_invoiced_amount: number
+  reward_invoiced_count: number
+  reward_uninvoiced_amount: number
+  reward_uninvoiced_count: number
+  invoiced_amount: number
+  uninvoiced_amount: number
+
+  uninvoiced_count: number
 }
 
 interface IPasswordInfo {

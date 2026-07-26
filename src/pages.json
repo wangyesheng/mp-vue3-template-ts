@@ -8,9 +8,10 @@
       }
     },
     {
-      "path": "pages/login/richtext",
+      "path": "pages/invoice/index",
       "style": {
-        "navigationBarTitleText": "用户协议"
+        "navigationBarTitleText": "发票管理",
+        "enablePullDownRefresh": true
       }
     },
     {
@@ -21,10 +22,9 @@
       }
     },
     {
-      "path": "pages/invoice/index",
+      "path": "pages/login/richtext",
       "style": {
-        "navigationBarTitleText": "发票管理",
-        "enablePullDownRefresh": true
+        "navigationBarTitleText": "用户协议"
       }
     },
     {

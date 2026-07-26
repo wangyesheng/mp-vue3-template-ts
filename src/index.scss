@@ -90,6 +90,37 @@ page {
   }
 }
 
+.nut-tabs {
+  .nut-tabs__titles {
+    background: transparent !important;
+  }
+}
+
+.orderType {
+  .nut-radio__button--active {
+    border-color: #f97316 !important;
+    color: #f97316 !important;
+
+    &::after {
+      background-color: #f97316 !important;
+    }
+  }
+}
+
+.nut-tab-pane {
+  padding: 0 !important;
+  margin-top: 10rpx !important;
+  background: transparent !important;
+
+  &.mount {
+    height: 100% !important;
+  }
+
+  &.unmount {
+    height: 0 !important;
+  }
+}
+
 .page-list-wrap {
   .page-inner {
     display: flex;

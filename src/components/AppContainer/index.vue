@@ -21,6 +21,7 @@ const themeVars = reactive({
   warningColor: '#f97316',
   warningColorEnd: '#f97316',
   tagPrimaryBackgroundColor: '#22c55e',
+  dividerTextColor: '#f0f2f5',
 })
 </script>
 

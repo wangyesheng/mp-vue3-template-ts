@@ -242,5 +242,8 @@ defineExpose({
   getSelectedKeys() {
     return selectedKeys.value
   },
+  setSelectedKeys(value: any = []) {
+    selectedKeys.value = value
+  },
 })
 </script>

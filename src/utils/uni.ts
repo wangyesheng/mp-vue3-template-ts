@@ -14,6 +14,9 @@ export function copy(content: string, tips = '复制成功') {
     success() {
       toast(tips)
     },
+    fail(result) {
+      toast(result.errMsg)
+    },
   })
 }
 

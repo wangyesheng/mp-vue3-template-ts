@@ -97,12 +97,15 @@ export function getInvoiceListRes(data: IPageParams): Promise<IOrderItem[]> {
   })
 }
 
-export function getInvoiceDetailRes(order_ids: string): Promise<IInvoiceApplyInfo> {
+export function getInvoiceDetailRes(order_ids: string, type: string): Promise<IInvoiceApplyInfo> {
+  console.log(order_ids, type)
+
   return request({
     url: '/api/invoice/detail',
     method: 'get',
     data: {
       order_ids,
+      type,
     },
   })
 }
@@ -122,6 +125,23 @@ export function getOrderSummaryRes(month: string): Promise<ISummaryInfo> {
     data: {
       month,
     },
+  })
+}
+
+export function getInvoiceSummaryRes(month: string): Promise<ISummaryInfo> {
+  return request({
+    url: '/api/invoice/overview',
+    method: 'get',
+    data: {
+      month,
+    },
+  })
+}
+
+export function getAfterSaleCountRes(): Promise<number> {
+  return request({
+    url: '/api/order/count_aftersale',
+    method: 'get',
   })
 }
 

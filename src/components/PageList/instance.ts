@@ -8,6 +8,7 @@ export interface PageListInstance extends ComponentPublicInstance {
   refresh: () => Promise<void>
   getData: () => []
   getSelectedKeys: () => []
+  setSelectedKeys: (value?: any | undefined) => void
 }
 
 /** 需要挂上 PageList 实例的对象（例如 Tab 项），必须传「对象」才能在内部执行 holder.instance = el */
