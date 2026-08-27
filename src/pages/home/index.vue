@@ -34,7 +34,7 @@
                     {{ data.title }}
                   </p>
                   <div class="footer">
-                    <div class="price">
+                    <div class="price flex flex-col">
                       <span class="new">￥{{ data.price }}</span>
                       <span class="old">￥{{ data.old_price }}</span>
                     </div>
@@ -140,6 +140,9 @@ onPullDownRefresh(getGoodsTypes)
       .title {
         font-size: 27rpx;
         color: #3a3a3c;
+        height: 80rpx;
+        display: flex;
+        align-items: center;
       }
 
       .footer {
@@ -151,14 +154,14 @@ onPullDownRefresh(getGoodsTypes)
         .price {
           .new {
             font-weight: bold;
-            font-size: 31rpx;
+            font-size: 28rpx;
             color: #2064fa;
             margin-right: 6rpx;
           }
 
           .old {
             font-weight: 400;
-            font-size: 17rpx;
+            font-size: 20rpx;
             color: rgba(0, 0, 0, 0.4);
             text-decoration-line: line-through;
           }

@@ -83,6 +83,18 @@ page {
   }
 }
 
+.remaining {
+  font-weight: 500;
+  font-size: 23rpx;
+  color: rgba(0, 0, 0, 0.4);
+
+  .nut-countdown {
+    font-weight: 500;
+    font-size: 23rpx;
+    color: rgba(0, 0, 0, 0.4);
+  }
+}
+
 .page-list-wrap {
   .page-inner {
     display: flex;
@@ -104,49 +116,48 @@ page {
 }
 
 .richtext {
-  ::v-deep() {
-    .div,
-    .p,
-    .strong,
-    .ul {
-      background-color: transparent !important;
-      color: #333 !important;
+  color: #333 !important;
+  .div,
+  .p,
+  .strong,
+  .ul {
+    background-color: transparent !important;
+    color: #333 !important;
+    font-size: 28rpx !important;
+
+    .span {
       font-size: 28rpx !important;
-
-      .span {
-        font-size: 28rpx !important;
-      }
     }
+  }
 
-    .li {
-      background-color: transparent !important;
-      color: #666 !important;
+  .li {
+    background-color: transparent !important;
+    color: #666 !important;
+    font-size: 28rpx !important;
+
+    .span {
       font-size: 28rpx !important;
+    }
+  }
 
-      .span {
-        font-size: 28rpx !important;
-      }
-    }
+  .h1,
+  .h2,
+  .h3 {
+    background: transparent !important;
+    font-weight: 550;
+  }
 
-    .h1,
-    .h2,
-    .h3 {
-      background: transparent !important;
-      font-weight: 550;
-    }
+  .h1 {
+    font-size: 40rpx;
+  }
+  .h2 {
+    font-size: 36rpx;
+  }
+  .h3 {
+    font-size: 32rpx;
+  }
 
-    .h1 {
-      font-size: 40rpx;
-    }
-    .h2 {
-      font-size: 36rpx;
-    }
-    .h3 {
-      font-size: 32rpx;
-    }
-
-    .img {
-      width: 100% !important;
-    }
+  .img {
+    width: 100% !important;
   }
 }

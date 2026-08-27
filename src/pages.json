@@ -9,6 +9,19 @@
       }
     },
     {
+      "path": "pages/order/details",
+      "style": {
+        "navigationBarTitleText": "订单详情"
+      }
+    },
+    {
+      "path": "pages/order/index",
+      "style": {
+        "navigationBarTitleText": "我的订单",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
       "path": "pages/goods/success",
       "style": {
         "navigationBarTitleText": "支付结果"
@@ -25,18 +38,6 @@
       "path": "pages/order/aftersale",
       "style": {
         "navigationBarTitleText": "申请售后"
-      }
-    },
-    {
-      "path": "pages/order/details",
-      "style": {
-        "navigationBarTitleText": "订单详情"
-      }
-    },
-    {
-      "path": "pages/order/index",
-      "style": {
-        "navigationBarTitleText": "我的订单"
       }
     },
     {

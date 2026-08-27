@@ -13,7 +13,12 @@
         </div>
       </div>
 
-      <PageList ref="pageListRef" active :api="getOrdersRes" :params="{ status: activeTabKey }">
+      <PageList
+        ref="pageListRef"
+        :active="activeTabKey !== undefined"
+        :api="getOrdersRes"
+        :params="{ status: activeTabKey }"
+      >
         <template #item="{ data }">
           <div class="section">
             <OrderInfo
@@ -28,8 +33,6 @@
                 <nut-countdown format="mm:ss" :end-time="getCountdownEnd(data)" />
               </div>
               <div class="flex items-center justify-between gap-x-2">
-                <!-- <nut-button size="mini"> 联系客服 </nut-button>
-                <nut-button size="mini"> 查看服务 </nut-button> -->
                 <nut-button v-if="data.status == 0" size="mini" @click="handleCancelOrder(data)">
                   取消订单
                 </nut-button>
@@ -67,24 +70,16 @@ interface ITabInfo {
 const orderTabs = [
   { key: -1, label: '全部' },
   { key: 0, label: '待付款' },
-  { key: 1, label: '已完成' },
-  { key: 2, label: '退款/售后' },
+  { key: 1, label: '待核销' },
+  { key: 2, label: '已完成' },
+  { key: 4, label: '退款/售后' },
 ]
-const activeTabKey = ref(-1),
+const activeTabKey = ref(),
   pageListRef = ref<PageListInstance>(),
   currentOrder = ref<IOrderInfo>({} as IOrderInfo),
-  payLoading = ref(false),
-  needCancelOrderIds = ref<number[]>([])
+  payLoading = ref(false)
 
 function getCountdownEnd(data: IOrderInfo) {
-  // 以 15min 为剩余时间基准
-
-  const diff = Date.now() - (data.createtime * 1000 + 15 * 60 * 1000)
-
-  if (diff > 0 && !needCancelOrderIds.value.some((x) => x == data.id)) {
-    needCancelOrderIds.value.push(data.id)
-  }
-
   return data.createtime * 1000 + 15 * 60 * 1000
 }
 
@@ -118,6 +113,7 @@ const repay = debounce(async (payload: IOrderInfo) => {
         async success(result: any) {
           console.log('用户支付扣款成功', result)
           payLoading.value = false
+          pageListRef.value?.refresh()
           // navTo('/pages/me/wallet')
         },
         fail(error: any) {
@@ -131,6 +127,11 @@ const repay = debounce(async (payload: IOrderInfo) => {
     payLoading.value = false
   }
 }, 500)
+
+onLoad(({ type }: { type?: string | undefined } = {}) => {
+  activeTabKey.value = type ? +type : -1
+  pageListRef.value?.refresh()
+})
 </script>
 
 <style lang="scss" scoped>
@@ -164,20 +165,6 @@ const repay = debounce(async (payload: IOrderInfo) => {
     background: #ffffff;
     border-radius: 23rpx;
     padding: 15rpx 24rpx 30rpx;
-
-    .remaining {
-      font-weight: 500;
-      font-size: 23rpx;
-      color: rgba(0, 0, 0, 0.4);
-
-      :deep() {
-        .nut-countdown {
-          font-weight: 500;
-          font-size: 23rpx;
-          color: rgba(0, 0, 0, 0.4);
-        }
-      }
-    }
   }
 }
 </style>

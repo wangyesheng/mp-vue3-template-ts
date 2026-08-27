@@ -54,9 +54,16 @@
     <nut-popup v-model:visible="contractPopupVisible" round position="bottom">
       <div class="qr-popup-wrap">
         <div class="title">客服咨询</div>
-        <div class="mb-[55rpx] h-[480rpx] rounded-[24rpx] bg-white"></div>
-        <nut-button block type="primary" shape="square">
-          电话：136-5555-5555（8:30~17:00）
+        <div class="mb-[55rpx] h-[480rpx] rounded-[24rpx] bg-white px-2 py-3">
+          <image class="h-full w-full" mode="aspectFill" alt="" :src="serviceInfo.service_code" />
+        </div>
+        <nut-button
+          block
+          type="primary"
+          shape="square"
+          @click="callPhone(serviceInfo.service_mobile)"
+        >
+          电话：{{ serviceInfo.service_mobile }}
         </nut-button>
       </div>
     </nut-popup>
@@ -64,17 +71,24 @@
 </template>
 
 <script lang="ts" setup>
+import { getServiceInfoRes } from '@/api'
 import { useLogin } from '@/hooks/useLogin'
 import { useAppStore } from '@/stores/app'
-import { getMenuButtonInfo, navTo } from '@/utils/uni'
+import { callPhone, getMenuButtonInfo, navTo } from '@/utils/uni'
 
 const menuButtonInfo = getMenuButtonInfo()
 
 const appStore = useAppStore(),
   { appUser, appToken } = storeToRefs(appStore),
   { bindMobileVisible, login, getPhoneNumber } = useLogin(),
-  contractPopupVisible = ref(false)
-function handleShowContractPopup() {
+  contractPopupVisible = ref(false),
+  serviceInfo = ref({
+    service_code: '',
+    service_mobile: '',
+  })
+async function handleShowContractPopup() {
+  const data = await getServiceInfoRes()
+  serviceInfo.value = data
   contractPopupVisible.value = true
 }
 </script>

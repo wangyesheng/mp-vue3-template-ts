@@ -2,7 +2,16 @@
   <AppContainer>
     <div class="reserve flex flex-col gap-y-3 p-3">
       <div class="section">
-        <div class="title">预约时间</div>
+        <div class="title flex items-center justify-between">
+          <span>预约时间</span>
+          <span
+            v-if="extraDate"
+            class="text-[24rpx] text-[var(--uvt-primary-color)]"
+            @click="calendarVisible = true"
+          >
+            {{ extraDate.weekDay }} {{ extraDate.value }}
+          </span>
+        </div>
         <div class="date-wrap flex justify-between">
           <div
             v-for="d in dateList"
@@ -14,7 +23,7 @@
             <text>{{ d.weekDay }}</text>
             <text>{{ d.formatValue }}</text>
           </div>
-          <div class="more flex items-center">
+          <div class="more flex items-center" @click="calendarVisible = true">
             <div class="flex flex-col justify-center">
               <span>更多</span>
               <span>日期</span>
@@ -67,6 +76,14 @@
         </nut-form-item>
       </nut-form>
     </div>
+
+    <nut-calendar
+      v-model:visible="calendarVisible"
+      type="one"
+      title="选择预约日期"
+      :start-date="dateList[0]?.value"
+      @choose="handleCalendarChoose"
+    />
 
     <div class="footer">
       <div class="inner">
@@ -135,15 +152,37 @@ const goodsDetails = ref<IGoodsInfo>({} as IGoodsInfo),
   computedTotalPrice = computed(() =>
     Decimal(selectedCourse.value.price).times(Decimal(number.value)).toFixed(2),
   ),
-  payLoading = ref(false)
+  payLoading = ref(false),
+  calendarVisible = ref(false),
+  extraDate = ref<IDateItem | null>(null)
 
 function handleSelectTrigger(type: number, data: IDateItem | ICourseInfo) {
   if (type == 1) {
     selectedDate.value = data as IDateItem
+    // 切换回列表内的日期时，清空日历额外选择的日期
+    extraDate.value = null
   } else if (type == 2) {
     number.value = 1
     selectedCourse.value = data as ICourseInfo
   }
+}
+
+function handleCalendarChoose(date: string | object) {
+  const [, m, d, ymd, week] = date as string[]
+  // 列表内已有的日期直接选中，不重复展示
+  const exist = dateList.value.find((d) => d.value === ymd)
+  if (exist) {
+    extraDate.value = null
+    selectedDate.value = exist
+    return
+  }
+  const item: IDateItem = {
+    weekDay: week,
+    value: ymd,
+    formatValue: m + d,
+  }
+  extraDate.value = item
+  selectedDate.value = item
 }
 
 function handleOperateNum(type: OperateTypes) {
@@ -173,7 +212,7 @@ const pay = debounce(async () => {
       user_name: user_name.value,
       user_mobile: user_mobile.value!,
     })
-    if (data) {
+    if (data && data.pay_params) {
       // 原生微信支付
       uni.requestPayment({
         ...data.pay_params,
@@ -187,6 +226,8 @@ const pay = debounce(async () => {
           payLoading.value = false
         },
       })
+    } else {
+      navTo('/pages/goods/success')
     }
   } catch (error) {
     console.log('callPayRes', error)

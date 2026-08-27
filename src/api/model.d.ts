@@ -88,12 +88,13 @@ interface IOrderInfo extends IGoodsInfo {
   user_name: string
   goods_info: IGoodsInfo
   createtime: number
+  [key: string]: any
 }
 
 interface IAfterSaleReqData {
   order_id: number
   after_type: string
-  after_renson: string
+  after_reason: string
   after_explain: string
   after_images: string[] | string
   _after_images_list?: string[]

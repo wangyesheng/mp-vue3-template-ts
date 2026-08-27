@@ -3,51 +3,109 @@
     <div class="order-details">
       <div class="section status p-[30rpx]">
         <div class="flex items-center">
-          <span class="i-mdi-checkbox-marked-circle text-[46rpx] text-[var(--uvt-primary-color)]" />
-          <span class="ml-[24rpx] text-[35rpx] font-bold text-[var(--uvt-primary-color)]">
+          <span
+            v-if="orderInfo.status == 2"
+            class="i-mdi-checkbox-marked-circle text-[46rpx] text-[var(--uvt-primary-color)]"
+          />
+          <span v-else class="i-mdi-clock-time-three-outline text-[46rpx] text-[#FFA326]" />
+          <span
+            v-if="orderInfo.status == 2"
+            class="ml-[24rpx] text-[35rpx] font-bold text-[var(--uvt-primary-color)]"
+          >
+            {{ orderInfo.status_text }}
+          </span>
+          <span v-else class="ml-[24rpx] text-[35rpx] font-bold text-[#FFA326]">
             {{ orderInfo.status_text }}
           </span>
         </div>
-        <div class="desc">您的订单已完成，感谢您的使用，欢迎您再次</div>
+        <div class="desc">
+          <div v-if="orderInfo.status == 0" class="remaining flex items-center">
+            <span> 剩余时间： </span>
+            <nut-countdown format="mm:ss" :end-time="getCountdownEnd(orderInfo)" />
+          </div>
+
+          <span v-else>{{ ORDER_STATUS_MAP[orderInfo.status!]?.desc }}</span>
+        </div>
       </div>
       <div class="section mt-[20rpx] px-[15rpx] py-[20rpx]">
         <div class="layer flex-col">
           <OrderInfo :data="orderInfo" />
         </div>
 
-        <div class="layer">
-          <span class="label">付款金额</span>
-          <span class="value">￥{{ orderInfo.price }}</span>
-        </div>
+        <div v-if="orderInfo.status != 4">
+          <div class="layer">
+            <span class="label">付款金额</span>
+            <span class="value">￥{{ orderInfo.price }}</span>
+          </div>
 
-        <div class="layer">
-          <span class="label">订单编号</span>
-          <div class="value">
-            <span>{{ orderInfo.order_sn }}</span>
-            <nut-divider direction="vertical"></nut-divider>
-            <span @click="copy(orderInfo.order_sn!)">复制</span>
+          <div class="layer">
+            <span class="label">订单编号</span>
+            <div class="value">
+              <span>{{ orderInfo.order_sn }}</span>
+              <nut-divider direction="vertical"></nut-divider>
+              <span @click="copy(orderInfo.order_sn!)">复制</span>
+            </div>
+          </div>
+
+          <div class="layer">
+            <span class="label">支付方式</span>
+            <span class="value">微信</span>
+          </div>
+          <div class="layer">
+            <span class="label">支付时间</span>
+            <span class="value">{{ orderInfo.pay_time ?? '-' }}</span>
+          </div>
+          <div class="layer">
+            <span class="label">下单时间</span>
+            <span class="value">{{ orderInfo.createtime ?? '-' }}</span>
+          </div>
+          <div class="layer">
+            <span class="label">预约时间</span>
+            <span class="value">{{ orderInfo.reserve_time ?? '-' }}</span>
           </div>
         </div>
-
-        <div class="layer">
-          <span class="label">支付方式</span>
-          <span class="value">微信</span>
-        </div>
-        <div class="layer">
-          <span class="label">支付方式</span>
-          <span class="value">{{ orderInfo.pay_time ?? '-' }}</span>
-        </div>
-        <div class="layer">
-          <span class="label">下单时间</span>
-          <span class="value">{{ orderInfo.createtime ?? '-' }}</span>
+        <div v-else>
+          <div class="layer">
+            <span class="label">订单编号</span>
+            <div class="value">
+              <span>{{ orderInfo.order_sn }}</span>
+              <nut-divider direction="vertical"></nut-divider>
+              <span @click="copy(orderInfo.order_sn!)">复制</span>
+            </div>
+          </div>
+          <div class="layer">
+            <span class="label">服务编号</span>
+            <div class="value">
+              <span>{{ orderInfo.order_sn }}</span>
+              <nut-divider direction="vertical"></nut-divider>
+              <span @click="copy(orderInfo.after_info.after_order_sn!)">复制</span>
+            </div>
+          </div>
+          <div class="layer">
+            <span class="label">申请时间</span>
+            <span class="value">{{ orderInfo.after_info.createtime ?? '-' }}</span>
+          </div>
+          <div class="layer">
+            <span class="label">服务类型</span>
+            <span class="value">{{ orderInfo.after_info.after_type ?? '-' }}</span>
+          </div>
+          <div class="layer">
+            <span class="label">申请原因</span>
+            <span class="value">{{ orderInfo.after_info.after_reason ?? '-' }}</span>
+          </div>
+          <div class="layer">
+            <span class="label">服务状态</span>
+            <span class="value">{{ orderInfo.after_info.status_text ?? '-' }}</span>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="footer">
+    <div v-if="['1', '2'].includes(orderInfo.status as string)" class="footer">
       <div class="inner">
-        <nut-button shape="square"> 删除订单 </nut-button>
-        <nut-button shape="square"> 申请售后 </nut-button>
+        <nut-button shape="square" @click="navTo(`/pages/order/aftersale?id=${orderInfo.id}`)">
+          申请售后
+        </nut-button>
       </div>
     </div>
   </AppContainer>
@@ -55,11 +113,17 @@
 
 <script setup lang="ts">
 import { getOrderInfoRes } from '@/api'
-import { copy } from '@/utils/uni'
+import { ORDER_STATUS_MAP } from '@/const'
+import { copy, navTo } from '@/utils/uni'
+import dayjs from 'dayjs'
 
 const orderInfo = ref<Partial<IOrderInfo>>({})
 
-onLoad(async ({ id = '18' }: { id?: string | undefined } = {}) => {
+function getCountdownEnd(data: Partial<IOrderInfo>) {
+  if (data?.createtime) return dayjs(data?.createtime).unix() * 1000 + 15 * 60 * 1000
+}
+
+onLoad(async ({ id }: { id?: string | undefined } = {}) => {
   try {
     uni.showLoading({
       title: '加载中...',
@@ -67,6 +131,7 @@ onLoad(async ({ id = '18' }: { id?: string | undefined } = {}) => {
     })
     const data = await getOrderInfoRes(id!)
     orderInfo.value = data
+    if (orderInfo.value.status == 4) uni.setNavigationBarTitle({ title: '服务详情' })
   } finally {
     uni.hideLoading()
   }

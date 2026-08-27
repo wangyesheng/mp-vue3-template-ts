@@ -242,16 +242,30 @@ export function updatePasswordRes(data: IPasswordInfo): Promise<any> {
   })
 }
 
-export function getUserProtocolRes(): Promise<IOrderInfo[]> {
+export function getUserProtocolRes(): Promise<any> {
   return request({
     url: '/api/index/user_agreement',
     method: 'get',
   })
 }
 
-export function getPrivateProtocolRes(): Promise<IOrderInfo[]> {
+export function getPrivateProtocolRes(): Promise<any> {
   return request({
     url: '/api/index/privacy_agreement ',
+    method: 'get',
+  })
+}
+
+export function getAboutUsRes(): Promise<any> {
+  return request({
+    url: '/api/index/about_us ',
+    method: 'get',
+  })
+}
+
+export function getServiceInfoRes(): Promise<any> {
+  return request({
+    url: '/api/index/service_info ',
     method: 'get',
   })
 }

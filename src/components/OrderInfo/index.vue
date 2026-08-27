@@ -88,6 +88,11 @@ const emit = defineEmits<{
           color: rgba(0, 0, 0, 0.4);
         }
 
+        &.verification {
+          background: #e6eeff;
+          color: #2064fa;
+        }
+
         &.aftersale {
           background: #fff1e4;
           color: #d0a173;

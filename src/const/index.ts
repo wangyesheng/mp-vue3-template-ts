@@ -4,6 +4,7 @@ export interface InvoiceType {
   key: InvoiceTypeKey
   label: string
   type: string
+  desc?: string
 }
 
 export const INVOICE_TYPES: InvoiceType[] = [
@@ -20,9 +21,19 @@ export const INVOICE_MAP = INVOICE_TYPES.reduce<Record<string, InvoiceType>>((me
 
 export const ORDER_STATUS_LIST = [
   { key: 0, label: '待付款', type: 'todo' },
-  { key: 1, label: '已完成', type: 'complete' },
-  { key: 2, label: '已退款', type: 'refund' },
-  { key: 3, label: '已售后', type: 'aftersale' },
+  {
+    key: 1,
+    label: '待核销',
+    type: 'verification',
+    desc: '请等待工作人员联系，在工作人员的指示下完成核销',
+  },
+  { key: 2, label: '已完成', type: 'complete', desc: '您的订单已完成，感谢您的使用，欢迎您再次' },
+  {
+    key: 4,
+    label: '退款/售后',
+    type: 'aftersale',
+    desc: '请耐心等待处理',
+  },
 ]
 
 export const ORDER_STATUS_MAP = ORDER_STATUS_LIST.reduce<Record<string, InvoiceType>>(

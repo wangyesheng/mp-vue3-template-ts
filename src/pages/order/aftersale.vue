@@ -2,7 +2,7 @@
   <AppContainer>
     <div class="order-details">
       <div class="section">
-        <OrderInfo :data="orderInfo" />
+        <OrderInfo show-status :data="orderInfo" />
       </div>
 
       <div class="section mt-2">
@@ -128,9 +128,12 @@ const handleApplyAfterSale = debounce(async () => {
   await applyAfterSaleRes({
     order_id: orderInfo.value.id!,
     after_type: popupInfo.value.selectedType,
-    after_renson: popupInfo.value.selectedReason,
+    after_reason: popupInfo.value.selectedReason,
     after_explain: aftersaleReqData.value.after_explain!,
     after_images: (aftersaleReqData.value.after_images as string[]).join(),
+  })
+  uni.reLaunch({
+    url: '/pages/order/index?type=4',
   })
 }, 500)
 
