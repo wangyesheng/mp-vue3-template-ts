@@ -146,6 +146,46 @@ page {
   background: #fff;
   border-radius: 24rpx;
   box-shadow: 0 4rpx 20rpx rgb(0 0 0 / 3%);
+  position: relative;
+
+  .reason-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20rpx;
+    font-size: 24rpx;
+    color: #666;
+
+    .reason-tag {
+      padding: 6rpx 12rpx;
+      border-radius: 10rpx;
+      width: fit-content;
+      display: flex;
+      align-items: center;
+      column-gap: 10rpx;
+      font-weight: 550;
+
+      &.reject {
+        color: #cf1322;
+        background: #fff1f0;
+      }
+
+      &.done {
+        color: #faad14;
+        background: #fffbe6;
+      }
+
+      &.confirm {
+        color: #1d39c4;
+        background: #f0f5ff;
+      }
+
+      &.wait {
+        color: #595959;
+        background: #f5f5f5;
+      }
+    }
+  }
 
   .card-top {
     .service-name-price {

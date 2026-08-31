@@ -2,10 +2,10 @@
   <div class="summary-card" @click="emit('click')">
     <div class="summary-top">
       <div class="summary-left">
-        <div class="summary-label">{{ data.current_month }} 结算总额</div>
+        <div class="summary-label">{{ data.current_month }} 待结算总额</div>
         <div class="summary-amount">
           <span class="currency">¥</span>
-          <span class="amount">{{ data.total_amount }}</span>
+          <span class="amount">{{ data.unsettled_total }}</span>
         </div>
       </div>
       <div class="summary-icon">
@@ -15,9 +15,9 @@
     <div class="summary-divider" />
     <div class="summary-bottom">
       <div class="summary-item">
-        <div class="item-info">
-          <div class="item-label">工时费</div>
-          <div class="item-value">¥ {{ data.hour_total }}</div>
+        <div class="item-info text-center">
+          工时费
+          <!-- <div class="item-value">¥ {{ data.hour_total }}</div> -->
         </div>
         <div class="summary-stats">
           <div class="stat-item">
@@ -26,15 +26,15 @@
           </div>
           <div class="stat-item">
             <span class="pending">未结算</span>
-            <span class="value">¥ {{ data.hour_unsettled_amount }}</span>
+            <span class="value">¥ {{ data.hour_unsettled_total }}</span>
           </div>
         </div>
       </div>
       <div class="summary-sep" />
       <div class="summary-item">
-        <div class="item-info reward">
-          <div class="item-label">奖励金</div>
-          <div class="item-value reward-val">¥ {{ data.reward_total }}</div>
+        <div class="item-info text-center">
+          奖励金
+          <!-- <div class="item-value reward-val">¥ {{ data.reward_total }}</div> -->
         </div>
         <div class="summary-stats">
           <div class="stat-item">
@@ -43,7 +43,7 @@
           </div>
           <div class="stat-item">
             <span>未结算</span>
-            <span class="value">¥ {{ data.reward_unsettled_amount }}</span>
+            <span class="value">¥ {{ data.reward_unsettled_total }}</span>
           </div>
         </div>
       </div>
@@ -179,19 +179,12 @@ const emit = defineEmits(['click'])
 
       .item-info {
         display: flex;
-        justify-content: space-between;
+        justify-content: center;
         align-items: center;
-
-        .item-label {
-          font-size: 24rpx;
-          color: rgb(255 255 255 / 75%);
-        }
-
-        .item-value {
-          font-size: 32rpx;
-          font-weight: 700;
-          color: #fff;
-        }
+        font-size: 24rpx;
+        color: rgb(255 255 255 / 75%);
+        font-size: 24rpx;
+        font-weight: 700;
       }
     }
 

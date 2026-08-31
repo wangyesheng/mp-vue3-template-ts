@@ -1,5 +1,17 @@
 <template>
   <div class="order-summary-card">
+    <div v-if="type == 2 && settle == 0" class="reason-wrap">
+      <div class="reason-tag" :class="[unsettleReason.type]">
+        <span
+          class="text-[26rpx]"
+          :class="[unsettleReason.key == 3 ? 'i-mdi-close-circle-outline' : 'i-mdi-clock-outline']"
+        />
+        <span>{{ unsettleReason.reason ?? unsettleReason.label }}</span>
+      </div>
+      <span v-if="[0, 3].includes(unsettleReason.key)" @click="navTo('/pages/invoice/index')">
+        点击去处理
+      </span>
+    </div>
     <div class="card-top">
       <div class="service-name-price">
         <span>
@@ -12,9 +24,7 @@
         <div class="fee">{{ priceInfo.label }}</div>
       </div>
     </div>
-
     <nut-divider />
-
     <div class="card-bottom">
       <div class="order-row">
         <span>订单号：{{ data?.order_sn }}</span>
@@ -27,17 +37,20 @@
 </template>
 
 <script setup lang="ts">
-import { copy } from '@/utils/uni'
+import { INVOICE_MAP } from '@/const'
+import { copy, navTo } from '@/utils/uni'
 
 interface IProps {
   data?: Partial<IOrderItem>
   type?: string | number
   orderType?: 'hour' | 'reward'
+  settle?: string | number
 }
 const props = withDefaults(defineProps<IProps>(), {
   type: 1,
   data: () => ({}),
   orderType: 'hour',
+  settle: 0,
 })
 
 const priceInfo = computed(() =>
@@ -51,4 +64,9 @@ const priceInfo = computed(() =>
         label: '奖励金',
       },
 )
+
+const unsettleReason = computed(() => {
+  const key = props.orderType == 'hour' ? 'is_hour_invoiced' : 'is_reward_invoiced'
+  return INVOICE_MAP[props.data[key]]
+})
 </script>

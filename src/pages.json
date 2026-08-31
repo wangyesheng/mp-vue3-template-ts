@@ -8,16 +8,16 @@
       }
     },
     {
-      "path": "pages/invoice/index",
+      "path": "pages/settlement/index",
       "style": {
-        "navigationBarTitleText": "发票管理",
+        "navigationBarTitleText": "结算明细",
         "enablePullDownRefresh": true
       }
     },
     {
-      "path": "pages/settlement/index",
+      "path": "pages/invoice/index",
       "style": {
-        "navigationBarTitleText": "结算明细",
+        "navigationBarTitleText": "发票管理",
         "enablePullDownRefresh": true
       }
     },

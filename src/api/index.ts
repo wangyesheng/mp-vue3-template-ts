@@ -138,14 +138,14 @@ export function getInvoiceSummaryRes(month: string): Promise<ISummaryInfo> {
   })
 }
 
-export function getAfterSaleCountRes(): Promise<number> {
+export function getAfterSaleCountRes(): Promise<IOrderBadgeCount> {
   return request({
     url: '/api/order/count_aftersale',
     method: 'get',
   })
 }
 
-export function getOrderSummaryListRes(data: IPageParams): Promise<IOrderItem[]> {
+export function getOrderSummaryListRes(data: IPageParams): Promise<IPageData<IOrderItem>> {
   return request({
     url: '/api/order/settle_list',
     method: 'get',

@@ -64,8 +64,14 @@
         </div>
 
         <div class="order-type">
-          <div v-if="afterSaleBadgeNumber > 0" class="order-badge">
-            {{ afterSaleBadgeNumber }}
+          <div v-if="odrerBadgeCountMap.total > 0" class="order-badge aftersale">
+            {{ odrerBadgeCountMap.total }}
+          </div>
+          <div v-if="odrerBadgeCountMap.working_total > 0" class="order-badge doing">
+            {{ odrerBadgeCountMap.working_total }}
+          </div>
+          <div v-if="odrerBadgeCountMap.work_total > 0" class="order-badge todo">
+            {{ odrerBadgeCountMap.work_total }}
           </div>
           <nut-tabs v-model="currentOrderType" auto-height>
             <nut-tab-pane
@@ -206,7 +212,11 @@ const orderTypes = ref<OrderType[]>([
   ]),
   currentOrderType = ref<OrderTypeKey>(1),
   summaryInfo = ref<Partial<ISummaryInfo>>({}),
-  afterSaleBadgeNumber = ref(0)
+  odrerBadgeCountMap = ref<IOrderBadgeCount>({
+    total: 0,
+    work_total: 0,
+    working_total: 0,
+  })
 
 function refresh() {
   const current = orderTypes.value.find((x) => x.key == currentOrderType.value)
@@ -229,7 +239,7 @@ async function getOrderSummary() {
 
 async function getAfterSaleCount() {
   const data = await getAfterSaleCountRes()
-  afterSaleBadgeNumber.value = data
+  odrerBadgeCountMap.value = data
 }
 async function runLoopRequest() {
   appStore.setGlobalIntervalId()
@@ -604,7 +614,6 @@ onPullDownRefresh(getOrderSummary)
       .order-badge {
         position: absolute;
         top: 20rpx;
-        right: 20rpx;
         z-index: 9999;
         background: #fa2c19;
         width: 30rpx;
@@ -615,6 +624,18 @@ onPullDownRefresh(getOrderSummary)
         align-items: center;
         justify-content: center;
         color: #fff;
+      }
+
+      .aftersale {
+        right: 20rpx;
+      }
+
+      .doing {
+        left: 240rpx;
+      }
+
+      .todo {
+        left: 100rpx;
       }
     }
   }

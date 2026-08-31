@@ -35,13 +35,10 @@
 
       <!-- 回填发票信息 -->
       <div class="popup-section">
-        <div class="popup-section-title">
-          回填发票凭证
-          <span class="optional-tag">开完票后填写</span>
-        </div>
+        <div class="popup-section-title">上传发票凭证</div>
 
         <!-- 发票号码 -->
-        <div class="input-wrap">
+        <!-- <div class="input-wrap">
           <div class="input-label">发票号码</div>
           <input
             v-model="invoiceReqData.invoice_number"
@@ -50,18 +47,17 @@
             placeholder="请输入发票号码"
             placeholder-class="input-placeholder"
           />
-        </div>
+        </div> -->
 
-        <!-- 上传发票截图 -->
+        <!-- 上传发票凭证 -->
         <div class="upload-wrap">
-          <div class="input-label">发票截图</div>
           <div class="upload-area" @tap="uploadInvoicePhoto">
             <div v-if="invoiceReqData.invoice_file" class="upload-preview">
               <image class="preview-img" mode="aspectFill" :src="invoiceReqData._invoice_file" />
             </div>
             <div v-else class="upload-placeholder">
               <text class="upload-icon i-mdi-camera text-[#666]"></text>
-              <span class="upload-text">上传发票截图</span>
+              <span class="upload-text">点击上传</span>
             </div>
           </div>
         </div>

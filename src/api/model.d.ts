@@ -106,10 +106,17 @@ interface ISummaryInfo {
 
   hour_settled_amount: number
   hour_total: number
+  // 统计开票后
   hour_unsettled_amount: number
+  // 开不开票都统计
+  hour_unsettled_total: number
   reward_settled_amount: number
   reward_total: number
+  // 统计开票后
   reward_unsettled_amount: number
+  // 开不开票都统计
+  reward_unsettled_total: number
+  unsettled_total: number
 
   hour_invoiced_amount: number
   hour_invoiced_count: number
@@ -129,4 +136,13 @@ interface IPasswordInfo {
   oldpassword: string
   newpassword: string
   [key: string]: any
+}
+
+interface IOrderBadgeCount {
+  // 售后数量
+  total: number
+  // 待施工数量
+  work_total: number
+  // 施工中数量
+  working_total: number
 }

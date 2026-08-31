@@ -80,7 +80,36 @@
             :render-type="item.key == 0 || item.key == 3 ? 'checkbox' : 'text'"
           >
             <template #item="{ data }">
-              <OrderInfo type="1" :data="data" :order-type="item.activeOrderType" />
+              <div class="order-summary-card">
+                <div class="card-top">
+                  <div class="service-name-price">
+                    <span>
+                      {{ data?.service_name }}
+                    </span>
+                    <span class="total-price">
+                      ¥ {{ item.activeOrderType == 'hour' ? data.hour_price : data.reward_price }}
+                    </span>
+                  </div>
+                  <div class="card-footer">
+                    <div>{{ data?.vehicle_type }}</div>
+                    <div class="fee">
+                      {{ item.activeOrderType == 'hour' ? '工时费' : '奖励金' }}
+                    </div>
+                  </div>
+                </div>
+                <nut-divider />
+                <div class="card-bottom">
+                  <div class="order-row">
+                    <span>订单号：{{ data?.order_sn }}</span>
+                    <span
+                      class="ml-1 text-[var(--uvt-primary-color)]"
+                      @click.stop="copy(data?.order_sn!)"
+                    >
+                      复制
+                    </span>
+                  </div>
+                </div>
+              </div>
             </template>
           </page-list>
         </nut-tab-pane>
@@ -109,7 +138,7 @@ import type { PageListInstanceHolder } from '@/components/PageList/instance'
 import type { InvoiceType as InvoiceTypeBase, ORDER_TYPE_KEY } from '@/const'
 import { INVOICE_TYPES } from '@/const'
 import { useAppStore } from '@/stores/app'
-import { navTo } from '@/utils/uni'
+import { copy, navTo } from '@/utils/uni'
 
 interface InvoiceType extends InvoiceTypeBase, PageListInstanceHolder {
   activeOrderType: ORDER_TYPE_KEY

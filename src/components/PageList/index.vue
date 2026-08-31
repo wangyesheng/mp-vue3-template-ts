@@ -114,7 +114,7 @@ const pageInfo = ref({
 watch(
   () => props.active,
   async (newValue) => {
-    if (newValue && data.value.length === 0 && appToken.value) {
+    if (newValue && data.value.length === 0) {
       await getData(1)
     }
   },
